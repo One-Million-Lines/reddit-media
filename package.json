@@ -1,0 +1,29 @@
+{
+  "name": "reddit-media-gallery",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Chrome MV3 extension that overlays a fast media gallery on Reddit subreddit and user feeds, using only rendered DOM content.",
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "clean": "node scripts/clean.mjs",
+    "icons": "node scripts/make-icons.mjs",
+    "build": "npm run clean && npm run icons && node scripts/build.mjs",
+    "build:dev": "node scripts/build.mjs --dev",
+    "watch": "node scripts/build.mjs --watch --dev",
+    "typecheck": "tsc --noEmit",
+    "lint": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "zip": "node scripts/zip.mjs",
+    "package": "npm run build && npm run zip",
+    "verify": "npm run typecheck && npm run test && npm run build"
+  },
+  "devDependencies": {
+    "@types/chrome": "^0.0.287",
+    "esbuild": "^0.24.2",
+    "jsdom": "^25.0.1",
+    "typescript": "^5.7.2",
+    "vitest": "^2.1.8"
+  }
+}
