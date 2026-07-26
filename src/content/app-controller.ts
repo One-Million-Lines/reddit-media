@@ -151,8 +151,16 @@ export class AppController {
 
   /* ---------- underlying page interaction ---------- */
   private scrollUnderlyingToBottom(): void {
-    const target = this.getDocumentHeight();
-    window.scrollTo({ top: target, behavior: "auto" });
+    const height = this.getDocumentHeight();
+    // Scroll to near-bottom first (sometimes triggers IntersectionObserver
+    // watchers that Reddit uses), then to the actual bottom.
+    // Dispatching a scroll event ensures any scroll-listener based loaders fire.
+    window.scrollTo({ top: height * 0.85, behavior: "auto" });
+    window.dispatchEvent(new Event("scroll", { bubbles: true }));
+    requestAnimationFrame(() => {
+      window.scrollTo({ top: this.getDocumentHeight(), behavior: "auto" });
+      window.dispatchEvent(new Event("scroll", { bubbles: true }));
+    });
   }
 
   private getDocumentHeight(): number {

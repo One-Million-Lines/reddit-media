@@ -145,50 +145,144 @@ function findVideo(root: Element): HTMLVideoElement | null {
   return null;
 }
 
+/** HLS playlists are not natively playable in Chrome — skip them. */
+function isHlsUrl(url: string): boolean {
+  return /\.m3u8(\?|#|$)/i.test(url);
+}
+
+/**
+ * Parse the `packaged-media-json` attribute on a shreddit-player element.
+ * Returns the highest-resolution direct MP4 URL, or undefined when unavailable.
+ * These are the most reliably playable sources — signed direct MP4 files at
+ * packaged-media.redd.it that Chrome can play without HLS support.
+ */
+function extractPackagedMp4(player: Element, base: string): string | undefined {
+  const json = player.getAttribute("packaged-media-json");
+  if (!json) return undefined;
+  try {
+    type Permutation = {
+      source?: {
+        url?: string;
+        dimensions?: { width?: number; height?: number };
+      };
+    };
+    const data = JSON.parse(json) as {
+      playbackMp4s?: { permutations?: Permutation[] };
+    };
+    const perms = data.playbackMp4s?.permutations;
+    if (!perms?.length) return undefined;
+    // Sort by pixel area descending — pick the highest resolution.
+    const sorted = [...perms].sort((a, b) => {
+      const aArea =
+        (a.source?.dimensions?.width ?? 0) * (a.source?.dimensions?.height ?? 0);
+      const bArea =
+        (b.source?.dimensions?.width ?? 0) * (b.source?.dimensions?.height ?? 0);
+      return bArea - aArea;
+    });
+    for (const perm of sorted) {
+      const raw = perm.source?.url;
+      if (!raw) continue;
+      const url = validateMediaUrl(raw, { base });
+      if (url && !isHlsUrl(url)) return url;
+    }
+  } catch {
+    // Malformed JSON — ignore
+  }
+  return undefined;
+}
+
 /** Extract a Reddit-hosted video, preferring a directly playable element. */
 function extractRedditVideo(post: Element, base: string): MediaAsset | null {
-  const video = findVideo(post);
+  // shreddit-player may be inside a shreddit-async-loader wrapper — find it
+  // via both the post root and any async-loader container.
   const player =
     post.querySelector("shreddit-player") ||
     post.querySelector("shreddit-player-2") ||
-    post.querySelector('[data-testid="shreddit-player"]');
+    post.querySelector('[data-testid="shreddit-player"]') ||
+    post.querySelector("shreddit-async-loader shreddit-player") ||
+    (post.tagName?.toLowerCase() === "shreddit-async-loader"
+      ? post.querySelector("shreddit-player")
+      : null);
+
+  const video = findVideo(post);
 
   let url: string | undefined;
   let poster: string | undefined;
   let playable = false;
 
-  if (video) {
-    const current = validateMediaUrl(video.currentSrc || undefined, {
-      base,
-      allowBlob: true,
-    });
-    const src = validateMediaUrl(video.getAttribute("src") || undefined, {
-      base,
-      allowBlob: true,
-    });
-    const source = video.querySelector("source");
-    const sourceUrl = validateMediaUrl(source?.getAttribute("src") || undefined, {
-      base,
-      allowBlob: true,
-    });
-    url = current ?? src ?? sourceUrl;
-    poster = validateMediaUrl(video.getAttribute("poster") || undefined, { base });
-    playable = !!url;
+  // 1. Best source: packaged MP4 URLs from the JSON attribute (highest res, direct).
+  if (player) {
+    const packaged = extractPackagedMp4(player, base);
+    if (packaged) {
+      url = packaged;
+      playable = true;
+    }
   }
 
+  // 2. Fallback: the <video> element's currentSrc/src — skip HLS sources.
+  if (!url && video) {
+    const candidates = [
+      video.currentSrc || undefined,
+      video.getAttribute("src") || undefined,
+    ];
+    for (const raw of candidates) {
+      const validated = validateMediaUrl(raw, { base, allowBlob: true });
+      if (validated && !isHlsUrl(validated)) {
+        url = validated;
+        playable = true;
+        break;
+      }
+    }
+    // Also try any <source> elements in the video's light DOM (non-HLS only).
+    if (!url) {
+      const sources = video.querySelectorAll("source[src]");
+      for (const source of sources) {
+        const validated = validateMediaUrl(
+          source.getAttribute("src") || undefined,
+          { base, allowBlob: true },
+        );
+        if (validated && !isHlsUrl(validated)) {
+          url = validated;
+          playable = true;
+          break;
+        }
+      }
+    }
+    poster = validateMediaUrl(video.getAttribute("poster") || undefined, { base });
+  }
+
+  // 3. Also try <source> elements in the shreddit-player light DOM (non-HLS).
+  if (!url && player) {
+    const sources = player.querySelectorAll("source[src]");
+    for (const source of sources) {
+      const validated = validateMediaUrl(
+        source.getAttribute("src") || undefined,
+        { base, allowBlob: true },
+      );
+      if (validated && !isHlsUrl(validated)) {
+        url = validated;
+        playable = true;
+        break;
+      }
+    }
+  }
+
+  // 4. Poster from player attributes.
   if (!poster && player) {
     poster =
       validateMediaUrl(player.getAttribute("poster") || undefined, { base }) ??
       validateMediaUrl(player.getAttribute("preview") || undefined, { base });
-    if (!url) {
-      const src = validateMediaUrl(player.getAttribute("src") || undefined, {
-        base,
-        allowBlob: true,
-      });
-      if (src) {
-        url = src;
-        playable = true;
-      }
+  }
+
+  // 5. `preview` attribute is often a low-res direct MP4 — use as URL fallback
+  //    when nothing better was found, since it IS directly playable.
+  if (!url && player) {
+    const preview = validateMediaUrl(player.getAttribute("preview") || undefined, {
+      base,
+    });
+    if (preview && !isHlsUrl(preview)) {
+      url = preview;
+      playable = true;
     }
   }
 

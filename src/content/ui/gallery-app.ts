@@ -17,6 +17,13 @@ import { Lightbox, buildViews } from "./lightbox.js";
 import { AboutPanel } from "./about-panel.js";
 import { renderStatus, type StatusKind } from "./status-view.js";
 
+/**
+ * When fewer visible posts than this exist after a render, proactively keep
+ * loading from Reddit rather than waiting for the IntersectionObserver sentinel
+ * to re-fire (it only transitions, not continuously while already in view).
+ */
+const MIN_VISIBLE_BUFFER = 15;
+
 export interface GalleryAppDeps {
   store: PostStore;
   settings: SettingsRepository;
@@ -199,6 +206,15 @@ export class GalleryApp {
     } else {
       this.updateFooter();
     }
+
+    // IntersectionObserver only fires when the sentinel *changes* between
+    // visible/invisible — it won't re-fire if the sentinel is already in view
+    // after a batch loads. This happens when few posts match the active filter
+    // (e.g. "Videos" with lots of text posts collected). Proactively keep
+    // loading until there is a reasonable buffer of visible content.
+    if (this.feedReady && shown < MIN_VISIBLE_BUFFER && !this.deps.store.isFull) {
+      this.proactiveLoadIfIdle();
+    }
   }
 
   private showBodyStatus(kind: StatusKind): void {
@@ -256,6 +272,19 @@ export class GalleryApp {
     if (state === "exhausted" || state === "stopped") return;
     this.deps.onRequestLoad();
   }
+
+  /**
+   * Proactively request another load when visible count is low.
+   * Debounced so rapid re-renders don't spam the coordinator.
+   */
+  private readonly proactiveLoadIfIdle = debounce(() => {
+    const state = this.deps.loadCoordinator.getState();
+    // Only fire when genuinely idle — the coordinator's single-flight guard
+    // will reject duplicates if already in-flight.
+    if (state === "idle" || state === "recoverable-error") {
+      this.maybeLoad();
+    }
+  }, 400);
 
   private toggleAbout(): void {
     if (this.aboutPanel?.isOpen) {
