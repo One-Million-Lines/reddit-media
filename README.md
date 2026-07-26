@@ -66,7 +66,31 @@ npm test           # run the full vitest suite
 npm run verify     # typecheck + test + build
 npm run watch      # rebuild on change (dev bundle with sourcemaps)
 npm run package    # build + create release/reddit-media-gallery.zip
+npm run release -- patch   # bump package + extension version, then build + zip
+npm run release -- 1.2.3   # set an exact version, then build + zip
 ```
+
+## Version bump / release
+
+The extension version is kept in sync across:
+
+- `package.json`
+- `package-lock.json`
+- `src/version.ts` (used by the manifest and About panel)
+
+Use one of:
+
+```bash
+npm run release -- patch
+npm run release -- minor
+npm run release -- major
+npm run release -- 1.2.3
+```
+
+Each command bumps the version, then runs the full packaged build so you get:
+
+- `dist/` — updated unpacked extension
+- `release/reddit-media-gallery.zip` — updated release archive
 
 ## Load the unpacked extension in Chrome
 

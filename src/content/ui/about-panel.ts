@@ -5,9 +5,7 @@
  */
 import { el, svgIcon } from "../shared/dom.js";
 import { ICON } from "./icons.js";
-
-/** Version is kept in one place — update here when bumping the manifest. */
-export const VERSION = "1.0.0";
+import { APP_VERSION } from "../../version.js";
 
 export class AboutPanel {
   private root: HTMLElement;
@@ -33,7 +31,7 @@ export class AboutPanel {
     logoRow.appendChild(name);
 
     // ── Version pill ──────────────────────────────────────────────────────────
-    const versionPill = el("span", { className: "rmg-about-version", text: `v${VERSION}` });
+    const versionPill = el("span", { className: "rmg-about-version", text: `v${APP_VERSION}` });
 
     // ── Description ───────────────────────────────────────────────────────────
     const desc = el("p", {

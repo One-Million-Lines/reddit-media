@@ -12,12 +12,17 @@
     "build:dev": "node scripts/build.mjs --dev",
     "watch": "node scripts/build.mjs --watch --dev",
     "typecheck": "tsc --noEmit",
+    "build:prod": "npm run build && node scripts/zip.mjs --out reddit-media-extension-prod.zip",
     "lint": "tsc --noEmit",
     "test": "vitest run",
     "test:watch": "vitest",
     "zip": "node scripts/zip.mjs",
     "package": "npm run build && npm run zip",
-    "verify": "npm run typecheck && npm run test && npm run build"
+    "verify": "npm run typecheck && npm run test && npm run build",
+    "release": "node scripts/release.mjs",
+    "release:patch": "node scripts/release.mjs patch",
+    "release:minor": "node scripts/release.mjs minor",
+    "release:major": "node scripts/release.mjs major"
   },
   "devDependencies": {
     "@types/chrome": "^0.0.287",

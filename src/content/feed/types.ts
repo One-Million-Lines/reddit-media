@@ -68,7 +68,15 @@ export function hasVideo(post: NormalizedPost): boolean {
   );
 }
 
-/** Whether a post has any renderable media (excludes pure unsupported/link). */
+/** Whether a post has any renderable media — images, GIFs, galleries, or videos.
+ *  Excludes text posts (no media), pure external links, and unsupported kinds. */
 export function hasDisplayableMedia(post: NormalizedPost): boolean {
-  return post.media.some((m) => m.kind !== "unsupported");
+  return post.media.some(
+    (m) =>
+      m.kind === "image" ||
+      m.kind === "animated-image" ||
+      m.kind === "gallery" ||
+      m.kind === "reddit-video" ||
+      m.kind === "external-video",
+  );
 }

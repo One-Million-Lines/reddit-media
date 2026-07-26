@@ -13,6 +13,13 @@ const run = promisify(execFile);
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const dist = resolve(root, "dist");
 const releaseDir = resolve(root, "release");
+const args = process.argv.slice(2);
+
+function readOutName(argv) {
+  const idx = argv.indexOf("--out");
+  if (idx >= 0) return argv[idx + 1];
+  return undefined;
+}
 
 if (!existsSync(dist)) {
   console.error("dist/ not found — run `npm run build` first.");
@@ -20,7 +27,12 @@ if (!existsSync(dist)) {
 }
 
 await mkdir(releaseDir, { recursive: true });
-const zipPath = resolve(releaseDir, "reddit-media-gallery.zip");
+const outName = readOutName(args) ?? "reddit-media-gallery.zip";
+if (!/^[A-Za-z0-9._-]+\.zip$/.test(outName)) {
+  console.error("Invalid zip file name. Use a simple *.zip file name with no path separators.");
+  process.exit(1);
+}
+const zipPath = resolve(releaseDir, outName);
 await rm(zipPath, { force: true });
 
 await run("zip", ["-r", "-9", zipPath, "."], { cwd: dist });

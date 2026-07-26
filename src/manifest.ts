@@ -6,10 +6,12 @@
  * There are NO host_permissions and NO declarative content_scripts — the content
  * script is injected on demand via chrome.scripting after a user gesture.
  */
+import { APP_VERSION } from "./version.js";
+
 export const manifest: chrome.runtime.ManifestV3 = {
   manifest_version: 3,
   name: "Media Viewer (for Reddit)",
-  version: "1.0.0",
+  version: APP_VERSION,
   description:
     "Overlay a fast, responsive media gallery on the current Reddit subreddit or user feed. Local-only, no login, no tracking.",
   // Justified by: chrome.scripting.executeScript with `files`, chrome.action.onClicked,
