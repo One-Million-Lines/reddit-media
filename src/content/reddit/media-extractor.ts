@@ -311,6 +311,184 @@ function findThumbnail(post: Element, base: string): string | undefined {
   return undefined;
 }
 
+/**
+ * Find a thumbnail for embed posts. The `shreddit-blurred-container` puts a
+ * preview image in `div[slot="blurred"]`; use that if no better source exists.
+ * Even blurred images are usable as thumbnails in the card.
+ * Strips the blur=N query param to request an unblurred version when possible
+ * (the signature does not cover the blur param so the CDN ignores it).
+ */
+function findEmbedThumbnail(post: Element, base: string): string | undefined {
+  // Try post-image first (it's the labeled main image, slightly cleaner).
+  const postImg = post.querySelector("#post-image, img[id='post-image']");
+  if (postImg) {
+    const src = postImg.getAttribute("src");
+    if (src) {
+      const url = validateMediaUrl(src, { base });
+      if (url) return stripBlur(url);
+    }
+  }
+
+  const blurredDiv = post.querySelector('div[slot="blurred"]');
+  if (blurredDiv) {
+    // Skip the role="presentation" background image (first child) — use the
+    // second img which is the actual post image.
+    const imgs = blurredDiv.querySelectorAll("img[src]");
+    for (const img of imgs) {
+      if (img.getAttribute("role") === "presentation") continue;
+      const url = validateMediaUrl(img.getAttribute("src") || undefined, { base });
+      if (url) return stripBlur(url);
+    }
+    // Fallback: any img in the blurred div.
+    const anyImg = blurredDiv.querySelector("img[src]");
+    if (anyImg) {
+      const url = validateMediaUrl(anyImg.getAttribute("src") || undefined, { base });
+      if (url) return stripBlur(url);
+    }
+  }
+  return findThumbnail(post, base);
+}
+
+/** Remove blur=N from preview URLs so the card shows a clearer thumbnail. */
+function stripBlur(url: string): string {
+  try {
+    const u = new URL(url);
+    if (u.searchParams.has("blur")) {
+      u.searchParams.delete("blur");
+      return u.toString();
+    }
+  } catch {
+    // ignore
+  }
+  return url;
+}
+
+/**
+ * Extract embed content from `shreddit-embed` elements. Reddit uses these for
+ * external media embeds (RedGIFs, etc.) — often wrapped in a
+ * `shreddit-blurred-container` for NSFW content.
+ *
+ * The iframe src is reliably available in the `html` attribute (present in the
+ * initial HTML response). The shadow root iframe is built dynamically by JS
+ * and may not exist at extraction time.
+ *
+ * We check both places, in this order:
+ *   1. Shadow root <iframe src> — available if JS has already rendered it
+ *   2. `html` attribute parsed via DOMParser — always present in initial HTML
+ */
+function extractShredditEmbed(post: Element, base: string): MediaAsset | null {
+  // Collect likely embed holders from multiple places. In practice Reddit ships
+  // these as <shreddit-embed html="...iframe..."> inside
+  // <shreddit-async-loader bundlename="embed">, but the rendered iframe may be
+  // created later by JS, so the html attribute is the durable signal.
+  const seen = new Set<Element>();
+  const candidates: Element[] = [];
+
+  const push = (el: Element | null | undefined) => {
+    if (!el || seen.has(el)) return;
+    seen.add(el);
+    candidates.push(el);
+  };
+
+  // 1. Direct shreddit-embed elements.
+  for (const el of post.querySelectorAll("shreddit-embed")) push(el);
+
+  // 2. Any element carrying an `html` attribute that looks like iframe markup.
+  //    This makes the detector resilient if Reddit renames the custom element.
+  for (const el of post.querySelectorAll("[html]")) {
+    const html = el.getAttribute("html") ?? "";
+    if (/<iframe\b/i.test(html) || /&lt;iframe\b/i.test(html)) push(el);
+  }
+
+  // 3. Search inside open shadow roots of async loaders in case Reddit moves
+  //    the embed element there after hydration.
+  for (const loader of post.querySelectorAll("shreddit-async-loader")) {
+    const sh = (loader as HTMLElement & { shadowRoot?: ShadowRoot | null }).shadowRoot;
+    if (!sh) continue;
+    for (const el of sh.querySelectorAll("shreddit-embed,[html]")) {
+      const html = el.getAttribute("html") ?? "";
+      if (el.tagName.toLowerCase() === "shreddit-embed" || /<iframe\b/i.test(html) || /&lt;iframe\b/i.test(html)) {
+        push(el);
+      }
+    }
+  }
+
+  if (candidates.length === 0) return null;
+
+  for (const embed of candidates) {
+    let embedSrc: string | undefined;
+
+    // Priority 1: live <iframe> inside the open shadow root (JS has rendered it).
+    const shadowRoot = (embed as HTMLElement & { shadowRoot?: ShadowRoot | null }).shadowRoot;
+    if (shadowRoot) {
+      const iframeSrc = shadowRoot.querySelector("iframe[src]")?.getAttribute("src");
+      if (iframeSrc) {
+        embedSrc = validateMediaUrl(iframeSrc.trim(), { base });
+      }
+    }
+
+    // Priority 2: parse the `html` attribute.
+    // The browser decodes HTML entities in attribute values during HTML parsing,
+    // so getAttribute("html") normally returns a decoded string like
+    // `<iframe src="https://...">`. However, Reddit may also set this attribute
+    // programmatically using entity-encoded text. Handle both cases:
+    // decoded → no-op; encoded → decode first.
+    if (!embedSrc) {
+      const htmlAttr = embed.getAttribute("html");
+      if (htmlAttr) {
+        embedSrc = parseSrcFromHtmlAttr(htmlAttr, base);
+      }
+    }
+
+    if (!embedSrc) continue;
+
+    const thumb = findEmbedThumbnail(post, base);
+    const host = hostOf(embedSrc) ?? "";
+
+    return {
+      id: assetId(embedSrc + "srembed"),
+      kind: "external-video",
+      url: embedSrc,
+      embedUrl: embedSrc, // the iframe src IS the embed URL — pipe it to the lightbox
+      playable: false,
+      ...(thumb ? { thumbnailUrl: thumb, posterUrl: thumb } : {}),
+      ...(host ? { sourceHost: host } : {}),
+    };
+  }
+  return null;
+}
+
+/**
+ * Robustly extract the `src` from an iframe HTML string.
+ * The string may be browser-decoded (raw `<iframe src="...">`) or still
+ * entity-encoded (`&lt;iframe src=&quot;...&quot;&gt;`). Handles both.
+ */
+function parseSrcFromHtmlAttr(htmlAttr: string, base: string): string | undefined {
+  // Normalise: decode any remaining HTML entities (no-op if already decoded).
+  const decoded = htmlAttr
+    .replace(/&quot;/g, '"')
+    .replace(/&#34;/g, '"')
+    .replace(/&#39;/g, "'")
+    .replace(/&amp;/g, "&")
+    .replace(/&lt;/g, "<")
+    .replace(/&gt;/g, ">");
+
+  // DOMParser gives us a real DOM tree — reliable even for messy attribute strings.
+  try {
+    const doc = new DOMParser().parseFromString(decoded, "text/html");
+    const iframeSrc = doc.querySelector("iframe[src]")?.getAttribute("src");
+    if (iframeSrc) return validateMediaUrl(iframeSrc.trim(), { base });
+  } catch {
+    // DOMParser not available in this context — fall through to regex
+  }
+
+  // Regex fallback.
+  const match = /\bsrc=["']([^"'\s>]+)["']/i.exec(decoded);
+  if (match?.[1]) return validateMediaUrl(match[1].trim(), { base });
+
+  return undefined;
+}
+
 function extractExternal(
   post: Element,
   base: string,
@@ -396,6 +574,52 @@ export function extractMedia(post: Element, base: string): MediaExtractionResult
     ?.toLowerCase();
   const contentHref =
     post.getAttribute(SHREDDIT_POST_ATTRS.contentHref) || undefined;
+  const domain =
+    (post.getAttribute(SHREDDIT_POST_ATTRS.domain) ?? "").toLowerCase();
+
+  // 0. shreddit-embed (RedGIFs, external iframes inside blurred containers).
+  //    Check this first because these posts often have postTypeHint="link" and
+  //    the raw iframe HTML is the most precise signal available.
+  const shredditEmbed = extractShredditEmbed(post, base);
+  if (shredditEmbed) return { media: [shredditEmbed], completeness: "complete" };
+
+  // -1. Direct domain-based embed fallback using root element attributes.
+  //     shreddit-post carries domain="redgifs.com" / domain="youtube.com" etc.
+  //     directly on itself. Use this when no raw embed HTML was found.
+  if (contentHref && domain && EXTERNAL_VIDEO_HOSTS.has(domain)) {
+    const url = validateMediaUrl(contentHref, { base });
+    if (url) {
+      const imgurVideo = imgurDirectVideo(url);
+      if (imgurVideo) {
+        const thumb = findEmbedThumbnail(post, base);
+        return {
+          media: [{
+            id: assetId(imgurVideo + "domain"),
+            kind: "reddit-video",
+            url: imgurVideo,
+            playable: true,
+            ...(thumb ? { thumbnailUrl: thumb, posterUrl: thumb } : {}),
+            sourceHost: domain,
+          }],
+          completeness: "complete",
+        };
+      }
+      const embedInfo = buildEmbedInfo(url);
+      const thumb = findEmbedThumbnail(post, base);
+      return {
+        media: [{
+          id: assetId(url + "domain"),
+          kind: "external-video",
+          url,
+          playable: false,
+          ...(embedInfo ? { embedUrl: embedInfo.iframeUrl } : {}),
+          ...(thumb ? { thumbnailUrl: thumb, posterUrl: thumb } : {}),
+          sourceHost: domain,
+        }],
+        completeness: "complete",
+      };
+    }
+  }
 
   // 1. Gallery.
   if (postTypeHint === POST_TYPE.gallery || post.querySelector("gallery-carousel")) {

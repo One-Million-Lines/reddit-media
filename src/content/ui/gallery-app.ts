@@ -17,12 +17,14 @@ import { Lightbox, buildViews } from "./lightbox.js";
 import { AboutPanel } from "./about-panel.js";
 import { renderStatus, type StatusKind } from "./status-view.js";
 
-/**
- * When fewer visible posts than this exist after a render, proactively keep
- * loading from Reddit rather than waiting for the IntersectionObserver sentinel
- * to re-fire (it only transitions, not continuously while already in view).
- */
+/** Minimum visible posts before we stop proactively loading more batches. */
 const MIN_VISIBLE_BUFFER = 15;
+/**
+ * If more than this many collected posts produce nothing that matches the
+ * current filter, assume the feed won't yield more matching content and stop
+ * automatic loading. The user can still trigger a manual retry.
+ */
+const MAX_NON_MATCHING_TO_COLLECT = 300;
 
 export interface GalleryAppDeps {
   store: PostStore;
@@ -212,8 +214,14 @@ export class GalleryApp {
     // after a batch loads. This happens when few posts match the active filter
     // (e.g. "Videos" with lots of text posts collected). Proactively keep
     // loading until there is a reasonable buffer of visible content.
+    //
+    // BUT: stop if we've already collected MAX_NON_MATCHING_TO_COLLECT posts that
+    // don't match — the feed probably won't yield more matching content.
     if (this.feedReady && shown < MIN_VISIBLE_BUFFER && !this.deps.store.isFull) {
-      this.proactiveLoadIfIdle();
+      const nonMatching = this.deps.store.size - shown;
+      if (nonMatching < MAX_NON_MATCHING_TO_COLLECT) {
+        this.proactiveLoadIfIdle();
+      }
     }
   }
 

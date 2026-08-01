@@ -65,7 +65,7 @@ export class FeedObserver {
       childList: true,
       subtree: true,
       attributes: true,
-      attributeFilter: ["src", "srcset", "poster", "href", "content-href", "packaged-media-json", "preview"],
+      attributeFilter: ["src", "srcset", "poster", "href", "content-href", "packaged-media-json", "preview", "html"],
     });
     this.cleanup.addObserver(this.observer);
   }
