@@ -755,6 +755,14 @@ input:focus-visible,
   justify-content: center;
 }
 
+.rmg-about-github-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  text-decoration: none;
+  flex-shrink: 0;
+}
+
 .rmg-about-close-btn {
   flex-shrink: 0;
 }

@@ -19,14 +19,14 @@ export class AboutPanel {
     this.root = el("div", { className: "rmg-about-overlay" });
     this.root.setAttribute("role", "dialog");
     this.root.setAttribute("aria-modal", "true");
-    this.root.setAttribute("aria-label", "About Media Viewer (for Reddit)");
+    this.root.setAttribute("aria-label", "About Media Gallery Viewer (for Reddit)");
 
     const panel = el("div", { className: "rmg-about-panel" });
 
     // ── Logo / brand ─────────────────────────────────────────────────────────
     const logoRow = el("div", { className: "rmg-about-logo-row" });
     const dot = el("span", { className: "rmg-about-dot" });
-    const name = el("span", { className: "rmg-about-name", text: "Media Viewer (for Reddit)" });
+    const name = el("span", { className: "rmg-about-name", text: "Media Gallery Viewer (for Reddit)" });
     logoRow.appendChild(dot);
     logoRow.appendChild(name);
 
@@ -39,6 +39,12 @@ export class AboutPanel {
       text: "A fast, private media gallery overlay for Reddit. Works on subreddit and user feeds. Local-only — no API, no login, no tracking.",
     });
 
+    // ── Open source note ──────────────────────────────────────────────────────
+    const openSource = el("p", {
+      className: "rmg-about-desc",
+      text: "Free and open source. Browse the code, report issues, or contribute on GitHub.",
+    });
+
     // ── OneMillionLines branding ──────────────────────────────────────────────
     const brandRow = el("div", { className: "rmg-about-brand-row" });
     const brandLabel = el("span", { className: "rmg-about-brand-label", text: "Part of the " });
@@ -48,13 +54,24 @@ export class AboutPanel {
     brandLink.target = "_blank";
     brandLink.rel = "noopener noreferrer";
     brandLink.className = "rmg-about-brand-link";
-    const brandSuffix = el("span", { className: "rmg-about-brand-label", text: " project" });
+    const brandSuffix = el("span", {
+      className: "rmg-about-brand-label",
+      text: " project — try all our free, open-source tools.",
+    });
     brandRow.appendChild(brandLabel);
     brandRow.appendChild(brandLink);
     brandRow.appendChild(brandSuffix);
 
-    // ── Footer: open site button + close ─────────────────────────────────────
+    // ── Footer: GitHub + open site button + close ────────────────────────────
     const footer = el("div", { className: "rmg-about-footer" });
+
+    const githubBtn = document.createElement("a");
+    githubBtn.textContent = "GitHub";
+    githubBtn.href = "https://github.com/One-Million-Lines";
+    githubBtn.target = "_blank";
+    githubBtn.rel = "noopener noreferrer";
+    githubBtn.className = "rmg-btn rmg-btn-ghost rmg-about-github-btn";
+    githubBtn.prepend(svgIcon(ICON.github, 14));
 
     const siteBtn = document.createElement("a");
     siteBtn.textContent = "Visit OneMillionLines.com";
@@ -71,6 +88,7 @@ export class AboutPanel {
     });
     closeBtn.addEventListener("click", () => this.close());
 
+    footer.appendChild(githubBtn);
     footer.appendChild(siteBtn);
     footer.appendChild(closeBtn);
 
@@ -78,6 +96,7 @@ export class AboutPanel {
     panel.appendChild(logoRow);
     panel.appendChild(versionPill);
     panel.appendChild(desc);
+    panel.appendChild(openSource);
     panel.appendChild(brandRow);
     panel.appendChild(footer);
     this.root.appendChild(panel);

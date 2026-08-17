@@ -10,7 +10,7 @@ import { APP_VERSION } from "./version.js";
 
 export const manifest: chrome.runtime.ManifestV3 = {
   manifest_version: 3,
-  name: "Media Viewer (for Reddit)",
+  name: "Media Gallery Viewer (for Reddit)",
   version: APP_VERSION,
   description:
     "Overlay a fast, responsive media gallery on the current Reddit subreddit or user feed. Local-only, no login, no tracking.",
@@ -20,7 +20,7 @@ export const manifest: chrome.runtime.ManifestV3 = {
   minimum_chrome_version: "109",
   permissions: ["activeTab", "scripting", "storage"],
   action: {
-    default_title: "Open Media Viewer (for Reddit)",
+    default_title: "Open Media Gallery Viewer (for Reddit)",
     default_icon: {
       "16": "icons/icon-16.png",
       "32": "icons/icon-32.png",
