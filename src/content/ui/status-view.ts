@@ -3,6 +3,7 @@
  * where recoverable, a clear next action.
  */
 import { el, clear, svgIcon } from "../shared/dom.js";
+import { t } from "../shared/i18n.js";
 import { ICON } from "./icons.js";
 
 export type StatusKind =
@@ -20,32 +21,32 @@ export interface StatusAction {
   onClick: () => void;
 }
 
-const COPY: Record<StatusKind, { title: string; body: string }> = {
-  loading: { title: "Loading Reddit feed…", body: "Waiting for posts to render." },
-  scanning: { title: "Collecting media…", body: "Scanning the current feed." },
+const COPY: Record<StatusKind, { titleKey: string; bodyKey: string }> = {
+  loading: { titleKey: "statusLoadingTitle", bodyKey: "statusLoadingBody" },
+  scanning: { titleKey: "statusScanningTitle", bodyKey: "statusScanningBody" },
   "no-media": {
-    title: "No media here yet",
-    body: "The loaded posts don't contain images or video. Scroll or load more.",
+    titleKey: "statusNoMediaTitle",
+    bodyKey: "statusNoMediaBody",
   },
   unsupported: {
-    title: "Unsupported page",
-    body: "Open a subreddit or a user profile feed on www.reddit.com, then try again.",
+    titleKey: "statusUnsupportedTitle",
+    bodyKey: "statusUnsupportedBody",
   },
   restricted: {
-    title: "Content unavailable",
-    body: "This feed may require login, be private, quarantined, or age-gated. Reddit did not render it.",
+    titleKey: "statusRestrictedTitle",
+    bodyKey: "statusRestrictedBody",
   },
   "load-failed": {
-    title: "Reddit did not load more posts",
-    body: "The native feed didn't return new posts. You can retry.",
+    titleKey: "statusLoadFailedTitle",
+    bodyKey: "statusLoadFailedBody",
   },
   "cap-reached": {
-    title: "Session limit reached",
-    body: "The safety cap for this session has been reached to protect memory.",
+    titleKey: "statusCapReachedTitle",
+    bodyKey: "statusCapReachedBody",
   },
   "end-of-feed": {
-    title: "You've reached the end",
-    body: "No more posts are available in this feed.",
+    titleKey: "statusEndOfFeedTitle",
+    bodyKey: "statusEndOfFeedBody",
   },
 };
 
@@ -60,8 +61,8 @@ export function renderStatus(
     wrap.appendChild(el("div", { className: "rmg-spinner" }));
   }
   const copy = COPY[kind];
-  wrap.appendChild(el("h2", { text: copy.title }));
-  wrap.appendChild(el("p", { text: copy.body }));
+  wrap.appendChild(el("h2", { text: t(copy.titleKey) }));
+  wrap.appendChild(el("p", { text: t(copy.bodyKey) }));
   if (action) {
     const btn = el("button", { className: "rmg-btn", text: action.label });
     btn.addEventListener("click", action.onClick);

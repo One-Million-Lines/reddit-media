@@ -70,6 +70,10 @@ async function writeStatic() {
   if (existsSync(iconsSrc)) {
     await cp(iconsSrc, resolve(outdir, "icons"), { recursive: true });
   }
+  const localesSrc = resolve(root, "public/_locales");
+  if (existsSync(localesSrc)) {
+    await cp(localesSrc, resolve(outdir, "_locales"), { recursive: true });
+  }
 }
 
 async function run() {

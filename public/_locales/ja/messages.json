@@ -1,0 +1,275 @@
+{
+  "extName": {
+    "message": "メディアギャラリービューア（Reddit 用）"
+  },
+  "extShortName": {
+    "message": "RMG Viewer"
+  },
+  "extDesc": {
+    "message": "現在の Reddit サブレディットまたはユーザーフィードに、高速でレスポンシブなメディアギャラリーを重ねて表示します。ローカルのみ、ログイン不要、追跡なし。"
+  },
+  "actionTitle": {
+    "message": "メディアギャラリービューア（Reddit 用）を開く"
+  },
+  "rootAriaLabel": {
+    "message": "Reddit メディアギャラリー"
+  },
+  "toolbarBrand": {
+    "message": "メディアギャラリー"
+  },
+  "mediaFilterAria": {
+    "message": "メディアフィルター"
+  },
+  "filterAll": {
+    "message": "すべて"
+  },
+  "filterImages": {
+    "message": "画像"
+  },
+  "filterVideos": {
+    "message": "動画"
+  },
+  "sortOrderAria": {
+    "message": "並び順"
+  },
+  "sortSource": {
+    "message": "新しい順（フィード順）"
+  },
+  "sortScore": {
+    "message": "高スコア"
+  },
+  "sortComments": {
+    "message": "コメント最多"
+  },
+  "densityAria": {
+    "message": "密度"
+  },
+  "densityComfort": {
+    "message": "ゆったり"
+  },
+  "densityCompact": {
+    "message": "コンパクト"
+  },
+  "columnWidthAria": {
+    "message": "列幅"
+  },
+  "aboutButtonAria": {
+    "message": "この拡張機能について"
+  },
+  "toggleThemeAria": {
+    "message": "テーマを切り替え"
+  },
+  "closeGalleryAria": {
+    "message": "ギャラリーを閉じる"
+  },
+  "countMedia": {
+    "message": "メディア $1 件"
+  },
+  "countShownCollected": {
+    "message": "表示 $1 件 · 収集 $2 件"
+  },
+  "themeSystem": {
+    "message": "システム"
+  },
+  "themeLight": {
+    "message": "ライト"
+  },
+  "themeDark": {
+    "message": "ダーク"
+  },
+  "themeAnnouncement": {
+    "message": "テーマ：$1"
+  },
+  "loadMore": {
+    "message": "さらに読み込む"
+  },
+  "retry": {
+    "message": "再試行"
+  },
+  "footerLoadingMoreReddit": {
+    "message": "Reddit からさらに読み込み中…"
+  },
+  "footerScrollForMore": {
+    "message": "スクロールしてさらに表示"
+  },
+  "liveLoadingMorePosts": {
+    "message": "さらに投稿を読み込み中…"
+  },
+  "liveEndOfFeed": {
+    "message": "フィードの末尾です。"
+  },
+  "statusLoadingTitle": {
+    "message": "Reddit フィードを読み込み中…"
+  },
+  "statusLoadingBody": {
+    "message": "投稿の表示を待っています。"
+  },
+  "statusScanningTitle": {
+    "message": "メディアを収集中…"
+  },
+  "statusScanningBody": {
+    "message": "現在のフィードをスキャンしています。"
+  },
+  "statusNoMediaTitle": {
+    "message": "まだメディアがありません"
+  },
+  "statusNoMediaBody": {
+    "message": "読み込まれた投稿に画像や動画がありません。スクロールするか、さらに読み込んでください。"
+  },
+  "statusUnsupportedTitle": {
+    "message": "対応していないページ"
+  },
+  "statusUnsupportedBody": {
+    "message": "www.reddit.com でサブレディットまたはユーザープロフィールのフィードを開いてから、もう一度お試しください。"
+  },
+  "statusRestrictedTitle": {
+    "message": "コンテンツを利用できません"
+  },
+  "statusRestrictedBody": {
+    "message": "このフィードはログインが必要、非公開、隔離中、または年齢制限付きの可能性があります。Reddit が表示しませんでした。"
+  },
+  "statusLoadFailedTitle": {
+    "message": "Reddit が追加の投稿を読み込めませんでした"
+  },
+  "statusLoadFailedBody": {
+    "message": "ネイティブフィードから新しい投稿が返されませんでした。再試行できます。"
+  },
+  "statusCapReachedTitle": {
+    "message": "セッション上限に達しました"
+  },
+  "statusCapReachedBody": {
+    "message": "メモリ保護のため、このセッションの安全上限に達しました。"
+  },
+  "statusEndOfFeedTitle": {
+    "message": "末尾に到達しました"
+  },
+  "statusEndOfFeedBody": {
+    "message": "このフィードで利用できる投稿はこれ以上ありません。"
+  },
+  "aboutDialogAria": {
+    "message": "メディアギャラリービューア（Reddit 用）について"
+  },
+  "aboutDescription": {
+    "message": "Reddit 用の高速でプライベートなメディアギャラリーオーバーレイです。サブレディットとユーザーフィードで動作します。ローカルのみ — API、ログイン、追跡はありません。"
+  },
+  "aboutOpenSource": {
+    "message": "無料のオープンソースです。GitHub でコードの閲覧、問題報告、貢献ができます。"
+  },
+  "aboutBrandLinkText": {
+    "message": "OneMillionLines プロジェクトの一部です — 無料のオープンソースツールをぜひお試しください。"
+  },
+  "github": {
+    "message": "GitHub"
+  },
+  "visitSite": {
+    "message": "OneMillionLines.com にアクセス"
+  },
+  "feedback": {
+    "message": "フィードバック"
+  },
+  "close": {
+    "message": "閉じる"
+  },
+  "sendFeedbackTitle": {
+    "message": "フィードバックを送信"
+  },
+  "feedbackSuccess": {
+    "message": "ありがとうございます — フィードバックを送信しました。"
+  },
+  "feedbackPrompt": {
+    "message": "動作していること、壊れていること、次に見たいものをお知らせください。"
+  },
+  "feedbackTypeLabel": {
+    "message": "フィードバックの種類"
+  },
+  "feedbackTypeBug": {
+    "message": "バグ報告"
+  },
+  "feedbackTypeSuggestion": {
+    "message": "提案"
+  },
+  "feedbackTypePraise": {
+    "message": "称賛"
+  },
+  "feedbackTypeOther": {
+    "message": "その他"
+  },
+  "feedbackDescriptionLabel": {
+    "message": "説明"
+  },
+  "feedbackPlaceholder": {
+    "message": "フィードバックを入力…"
+  },
+  "feedbackHoneypotLabel": {
+    "message": "ここは空のままにしてください"
+  },
+  "cancel": {
+    "message": "キャンセル"
+  },
+  "sending": {
+    "message": "送信中…"
+  },
+  "sendFeedbackButton": {
+    "message": "フィードバックを送信"
+  },
+  "feedbackMissingDescription": {
+    "message": "フィードバックの内容を入力してください。"
+  },
+  "feedbackSendError": {
+    "message": "フィードバックを送信できませんでした。もう一度お試しください。"
+  },
+  "back": {
+    "message": "戻る"
+  },
+  "mediaViewerAria": {
+    "message": "メディアビューア"
+  },
+  "openRedditPostAria": {
+    "message": "Reddit の投稿を開く"
+  },
+  "zoomIn": {
+    "message": "拡大"
+  },
+  "zoomOut": {
+    "message": "縮小"
+  },
+  "resetZoom": {
+    "message": "ズームをリセット"
+  },
+  "closeViewer": {
+    "message": "ビューアを閉じる"
+  },
+  "previous": {
+    "message": "前へ"
+  },
+  "next": {
+    "message": "次へ"
+  },
+  "playbackNotAvailable": {
+    "message": "ここでは再生できません"
+  },
+  "externalMediaUnavailable": {
+    "message": "このメディアは Reddit 外でホストされています。表示するには投稿を開いてください。"
+  },
+  "redditMediaUnavailable": {
+    "message": "Reddit から直接再生できるソースが提供されていません。視聴するには投稿を開いてください。"
+  },
+  "openPost": {
+    "message": "投稿を開く"
+  },
+  "openMediaAria": {
+    "message": "メディアを開く：$1"
+  },
+  "galleryBadge": {
+    "message": "ギャラリー"
+  },
+  "openRedditPostNewTabAria": {
+    "message": "Reddit の投稿を新しいタブで開く"
+  },
+  "openSourceInNewTab": {
+    "message": "$1 を新しいタブで開く"
+  },
+  "untitledPost": {
+    "message": "タイトルなしの投稿"
+  }
+}

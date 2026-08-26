@@ -6,6 +6,7 @@
  * All data here is session-only; `clear()` releases everything on overlay close.
  */
 import type { MediaAsset, NormalizedPost } from "./types.js";
+import { t } from "../shared/i18n.js";
 
 export const DEFAULT_MAX_POSTS = 500;
 export const HARD_MAX_POSTS = 1000;
@@ -147,10 +148,14 @@ export function mergePosts(
     "postId",
   ];
   for (const k of scalarKeys) {
-    if ((existing[k] == null || existing[k] === "" || existing[k] === "Untitled post") && incoming[k] != null) {
+    if ((existing[k] == null || existing[k] === "" || isUntitledPost(existing[k])) && incoming[k] != null) {
       (next as unknown as Record<string, unknown>)[k] = incoming[k];
       changed = true;
     }
+  }
+
+  function isUntitledPost(value: unknown): boolean {
+    return value === "Untitled post" || value === t("untitledPost");
   }
 
   // Flags: once true, stay true (media may become flagged after lazy render).

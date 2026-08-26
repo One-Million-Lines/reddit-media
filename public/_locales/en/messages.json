@@ -1,0 +1,366 @@
+{
+  "extName": {
+    "message": "Media Gallery Viewer (for Reddit)",
+    "description": "Extension name (manifest)."
+  },
+  "extShortName": {
+    "message": "RMG Viewer",
+    "description": "Extension short name (manifest)."
+  },
+  "extDesc": {
+    "message": "Overlay a fast, responsive media gallery on the current Reddit subreddit or user feed. Local-only, no login, no tracking.",
+    "description": "Store/manifest description under 132 characters."
+  },
+  "actionTitle": {
+    "message": "Open Media Gallery Viewer (for Reddit)",
+    "description": "Browser action tooltip."
+  },
+  "rootAriaLabel": {
+    "message": "Reddit media gallery",
+    "description": "Overlay root aria-label."
+  },
+  "toolbarBrand": {
+    "message": "Media Gallery",
+    "description": "Toolbar brand label."
+  },
+  "mediaFilterAria": {
+    "message": "Media filter",
+    "description": "Media filter group aria-label."
+  },
+  "filterAll": {
+    "message": "All",
+    "description": "Media filter option: all media."
+  },
+  "filterImages": {
+    "message": "Images",
+    "description": "Media filter option: images."
+  },
+  "filterVideos": {
+    "message": "Videos",
+    "description": "Media filter option: videos."
+  },
+  "sortOrderAria": {
+    "message": "Sort order",
+    "description": "Sort order select aria-label."
+  },
+  "sortSource": {
+    "message": "Newest first (feed order)",
+    "description": "Sort option: feed/source order."
+  },
+  "sortScore": {
+    "message": "Top score",
+    "description": "Sort option: highest score."
+  },
+  "sortComments": {
+    "message": "Most comments",
+    "description": "Sort option: most comments."
+  },
+  "densityAria": {
+    "message": "Density",
+    "description": "Density control aria-label."
+  },
+  "densityComfort": {
+    "message": "Comfort",
+    "description": "Density option: comfortable."
+  },
+  "densityCompact": {
+    "message": "Compact",
+    "description": "Density option: compact."
+  },
+  "columnWidthAria": {
+    "message": "Column width",
+    "description": "Column width slider aria-label."
+  },
+  "aboutButtonAria": {
+    "message": "About",
+    "description": "About button aria-label."
+  },
+  "toggleThemeAria": {
+    "message": "Toggle theme",
+    "description": "Theme toggle button aria-label."
+  },
+  "closeGalleryAria": {
+    "message": "Close gallery",
+    "description": "Close gallery button aria-label."
+  },
+  "countMedia": {
+    "message": "$1 media",
+    "description": "Toolbar count when all collected media is visible. $1 is total count."
+  },
+  "countShownCollected": {
+    "message": "$1 shown · $2 collected",
+    "description": "Toolbar count when filters hide some collected posts. $1 shown, $2 collected."
+  },
+  "themeSystem": {
+    "message": "System",
+    "description": "Theme name: system."
+  },
+  "themeLight": {
+    "message": "Light",
+    "description": "Theme name: light."
+  },
+  "themeDark": {
+    "message": "Dark",
+    "description": "Theme name: dark."
+  },
+  "themeAnnouncement": {
+    "message": "Theme: $1",
+    "description": "Live region announcement after theme changes. $1 is theme name."
+  },
+  "loadMore": {
+    "message": "Load more",
+    "description": "Load more button label."
+  },
+  "retry": {
+    "message": "Retry",
+    "description": "Retry button label."
+  },
+  "footerLoadingMoreReddit": {
+    "message": "Loading more from Reddit…",
+    "description": "Footer status while loading more Reddit posts."
+  },
+  "footerScrollForMore": {
+    "message": "Scroll for more",
+    "description": "Footer hint when idle."
+  },
+  "liveLoadingMorePosts": {
+    "message": "Loading more posts…",
+    "description": "Live region announcement while loading more posts."
+  },
+  "liveEndOfFeed": {
+    "message": "End of feed.",
+    "description": "Live region announcement at end of feed."
+  },
+  "statusLoadingTitle": {
+    "message": "Loading Reddit feed…",
+    "description": "Status title: locating/loading feed."
+  },
+  "statusLoadingBody": {
+    "message": "Waiting for posts to render.",
+    "description": "Status body: locating/loading feed."
+  },
+  "statusScanningTitle": {
+    "message": "Collecting media…",
+    "description": "Status title: collecting media."
+  },
+  "statusScanningBody": {
+    "message": "Scanning the current feed.",
+    "description": "Status body: scanning feed."
+  },
+  "statusNoMediaTitle": {
+    "message": "No media here yet",
+    "description": "Status title: no media found."
+  },
+  "statusNoMediaBody": {
+    "message": "The loaded posts don't contain images or video. Scroll or load more.",
+    "description": "Status body: no media found."
+  },
+  "statusUnsupportedTitle": {
+    "message": "Unsupported page",
+    "description": "Status title: unsupported page."
+  },
+  "statusUnsupportedBody": {
+    "message": "Open a subreddit or a user profile feed on www.reddit.com, then try again.",
+    "description": "Status body: unsupported page instructions."
+  },
+  "statusRestrictedTitle": {
+    "message": "Content unavailable",
+    "description": "Status title: content unavailable."
+  },
+  "statusRestrictedBody": {
+    "message": "This feed may require login, be private, quarantined, or age-gated. Reddit did not render it.",
+    "description": "Status body: content unavailable explanation."
+  },
+  "statusLoadFailedTitle": {
+    "message": "Reddit did not load more posts",
+    "description": "Status title: Reddit failed to load more posts."
+  },
+  "statusLoadFailedBody": {
+    "message": "The native feed didn't return new posts. You can retry.",
+    "description": "Status body: Reddit failed to load more posts."
+  },
+  "statusCapReachedTitle": {
+    "message": "Session limit reached",
+    "description": "Status title: session limit reached."
+  },
+  "statusCapReachedBody": {
+    "message": "The safety cap for this session has been reached to protect memory.",
+    "description": "Status body: session limit reached."
+  },
+  "statusEndOfFeedTitle": {
+    "message": "You've reached the end",
+    "description": "Status title: end of feed."
+  },
+  "statusEndOfFeedBody": {
+    "message": "No more posts are available in this feed.",
+    "description": "Status body: end of feed."
+  },
+  "aboutDialogAria": {
+    "message": "About Media Gallery Viewer (for Reddit)",
+    "description": "About dialog aria-label."
+  },
+  "aboutDescription": {
+    "message": "A fast, private media gallery overlay for Reddit. Works on subreddit and user feeds. Local-only — no API, no login, no tracking.",
+    "description": "About panel short product description."
+  },
+  "aboutOpenSource": {
+    "message": "Free and open source. Browse the code, report issues, or contribute on GitHub.",
+    "description": "About panel open source text."
+  },
+  "aboutBrandLinkText": {
+    "message": "Part of the OneMillionLines project — try all our free, open-source tools.",
+    "description": "About panel OneMillionLines link text."
+  },
+  "github": {
+    "message": "GitHub",
+    "description": "GitHub link label."
+  },
+  "visitSite": {
+    "message": "Visit OneMillionLines.com",
+    "description": "OneMillionLines site link label."
+  },
+  "feedback": {
+    "message": "Feedback",
+    "description": "Feedback button label."
+  },
+  "close": {
+    "message": "Close",
+    "description": "Close button label."
+  },
+  "sendFeedbackTitle": {
+    "message": "Send feedback",
+    "description": "Feedback form title."
+  },
+  "feedbackSuccess": {
+    "message": "Thanks — your feedback was sent.",
+    "description": "Feedback sent success message."
+  },
+  "feedbackPrompt": {
+    "message": "Tell us what is working, what is broken, or what you would like to see next.",
+    "description": "Feedback form prompt."
+  },
+  "feedbackTypeLabel": {
+    "message": "Feedback type",
+    "description": "Feedback type field label."
+  },
+  "feedbackTypeBug": {
+    "message": "Bug report",
+    "description": "Feedback type option: bug report."
+  },
+  "feedbackTypeSuggestion": {
+    "message": "Suggestion",
+    "description": "Feedback type option: suggestion."
+  },
+  "feedbackTypePraise": {
+    "message": "Praise",
+    "description": "Feedback type option: praise."
+  },
+  "feedbackTypeOther": {
+    "message": "Other",
+    "description": "Feedback type option: other."
+  },
+  "feedbackDescriptionLabel": {
+    "message": "Description",
+    "description": "Feedback description field label."
+  },
+  "feedbackPlaceholder": {
+    "message": "Describe your feedback…",
+    "description": "Feedback textarea placeholder."
+  },
+  "feedbackHoneypotLabel": {
+    "message": "Leave this empty",
+    "description": "Hidden anti-spam field label."
+  },
+  "cancel": {
+    "message": "Cancel",
+    "description": "Cancel button label."
+  },
+  "sending": {
+    "message": "Sending…",
+    "description": "Submitting feedback button label."
+  },
+  "sendFeedbackButton": {
+    "message": "Send feedback",
+    "description": "Submit feedback button label."
+  },
+  "feedbackMissingDescription": {
+    "message": "Please describe your feedback.",
+    "description": "Validation error when feedback description is empty."
+  },
+  "feedbackSendError": {
+    "message": "Could not send feedback. Please try again.",
+    "description": "Error message when feedback cannot be sent."
+  },
+  "back": {
+    "message": "Back",
+    "description": "Back button label."
+  },
+  "mediaViewerAria": {
+    "message": "Media viewer",
+    "description": "Lightbox dialog aria-label."
+  },
+  "openRedditPostAria": {
+    "message": "Open Reddit post",
+    "description": "Open Reddit post button aria-label."
+  },
+  "zoomIn": {
+    "message": "Zoom in",
+    "description": "Zoom in button aria-label."
+  },
+  "zoomOut": {
+    "message": "Zoom out",
+    "description": "Zoom out button aria-label."
+  },
+  "resetZoom": {
+    "message": "Reset zoom",
+    "description": "Reset zoom button aria-label."
+  },
+  "closeViewer": {
+    "message": "Close viewer",
+    "description": "Close viewer button aria-label."
+  },
+  "previous": {
+    "message": "Previous",
+    "description": "Previous media button aria-label."
+  },
+  "next": {
+    "message": "Next",
+    "description": "Next media button aria-label."
+  },
+  "playbackNotAvailable": {
+    "message": "Playback not available here",
+    "description": "Fallback title when media cannot play in the lightbox."
+  },
+  "externalMediaUnavailable": {
+    "message": "This media is hosted off Reddit. Open the post to view it.",
+    "description": "Fallback body for off-Reddit media."
+  },
+  "redditMediaUnavailable": {
+    "message": "Reddit did not expose a directly playable source. Open the post to watch.",
+    "description": "Fallback body when Reddit has no directly playable source."
+  },
+  "openPost": {
+    "message": "Open post",
+    "description": "Open post button label."
+  },
+  "openMediaAria": {
+    "message": "Open media: $1",
+    "description": "Media card button aria-label. $1 is the post title."
+  },
+  "galleryBadge": {
+    "message": "Gallery",
+    "description": "Gallery media badge label."
+  },
+  "openRedditPostNewTabAria": {
+    "message": "Open Reddit post in a new tab",
+    "description": "Media card open-post button aria-label."
+  },
+  "openSourceInNewTab": {
+    "message": "Open $1 in a new tab",
+    "description": "Source link tooltip. $1 is the source label."
+  },
+  "untitledPost": {
+    "message": "Untitled post",
+    "description": "Fallback title when Reddit exposes no post title."
+  }
+}

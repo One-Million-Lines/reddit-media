@@ -10,17 +10,18 @@ import { APP_VERSION } from "./version.js";
 
 export const manifest: chrome.runtime.ManifestV3 = {
   manifest_version: 3,
-  name: "Media Gallery Viewer (for Reddit)",
+  name: "__MSG_extName__",
+  short_name: "__MSG_extShortName__",
   version: APP_VERSION,
-  description:
-    "Overlay a fast, responsive media gallery on the current Reddit subreddit or user feed. Local-only, no login, no tracking.",
+  description: "__MSG_extDesc__",
+  default_locale: "en",
   // Justified by: chrome.scripting.executeScript with `files`, chrome.action.onClicked,
   // and chrome.storage.local — all stable since Chrome 102+. Shadow DOM + modern CSS
   // used by the overlay are well supported from Chrome 109.
   minimum_chrome_version: "109",
   permissions: ["activeTab", "scripting", "storage"],
   action: {
-    default_title: "Open Media Gallery Viewer (for Reddit)",
+    default_title: "__MSG_actionTitle__",
     default_icon: {
       "16": "icons/icon-16.png",
       "32": "icons/icon-32.png",

@@ -1,0 +1,275 @@
+{
+  "extName": {
+    "message": "Visor de galería multimedia (para Reddit)"
+  },
+  "extShortName": {
+    "message": "RMG Viewer"
+  },
+  "extDesc": {
+    "message": "Galería multimedia rápida para el subreddit o feed de usuario actual de Reddit. Local, sin iniciar sesión ni seguimiento."
+  },
+  "actionTitle": {
+    "message": "Abrir Visor de galería multimedia (para Reddit)"
+  },
+  "rootAriaLabel": {
+    "message": "Galería multimedia de Reddit"
+  },
+  "toolbarBrand": {
+    "message": "Galería multimedia"
+  },
+  "mediaFilterAria": {
+    "message": "Filtro multimedia"
+  },
+  "filterAll": {
+    "message": "Todo"
+  },
+  "filterImages": {
+    "message": "Imágenes"
+  },
+  "filterVideos": {
+    "message": "Vídeos"
+  },
+  "sortOrderAria": {
+    "message": "Orden"
+  },
+  "sortSource": {
+    "message": "Más recientes primero (orden del feed)"
+  },
+  "sortScore": {
+    "message": "Mayor puntuación"
+  },
+  "sortComments": {
+    "message": "Más comentarios"
+  },
+  "densityAria": {
+    "message": "Densidad"
+  },
+  "densityComfort": {
+    "message": "Cómoda"
+  },
+  "densityCompact": {
+    "message": "Compacta"
+  },
+  "columnWidthAria": {
+    "message": "Ancho de columna"
+  },
+  "aboutButtonAria": {
+    "message": "Acerca de"
+  },
+  "toggleThemeAria": {
+    "message": "Cambiar tema"
+  },
+  "closeGalleryAria": {
+    "message": "Cerrar galería"
+  },
+  "countMedia": {
+    "message": "$1 elementos multimedia"
+  },
+  "countShownCollected": {
+    "message": "$1 visibles · $2 recopilados"
+  },
+  "themeSystem": {
+    "message": "Sistema"
+  },
+  "themeLight": {
+    "message": "Claro"
+  },
+  "themeDark": {
+    "message": "Oscuro"
+  },
+  "themeAnnouncement": {
+    "message": "Tema: $1"
+  },
+  "loadMore": {
+    "message": "Cargar más"
+  },
+  "retry": {
+    "message": "Reintentar"
+  },
+  "footerLoadingMoreReddit": {
+    "message": "Cargando más desde Reddit…"
+  },
+  "footerScrollForMore": {
+    "message": "Desplázate para ver más"
+  },
+  "liveLoadingMorePosts": {
+    "message": "Cargando más publicaciones…"
+  },
+  "liveEndOfFeed": {
+    "message": "Fin del feed."
+  },
+  "statusLoadingTitle": {
+    "message": "Cargando feed de Reddit…"
+  },
+  "statusLoadingBody": {
+    "message": "Esperando a que se muestren las publicaciones."
+  },
+  "statusScanningTitle": {
+    "message": "Recopilando contenido multimedia…"
+  },
+  "statusScanningBody": {
+    "message": "Analizando el feed actual."
+  },
+  "statusNoMediaTitle": {
+    "message": "Aún no hay contenido multimedia aquí"
+  },
+  "statusNoMediaBody": {
+    "message": "Las publicaciones cargadas no contienen imágenes ni vídeo. Desplázate o carga más."
+  },
+  "statusUnsupportedTitle": {
+    "message": "Página no compatible"
+  },
+  "statusUnsupportedBody": {
+    "message": "Abre un subreddit o un feed de perfil de usuario en www.reddit.com y vuelve a intentarlo."
+  },
+  "statusRestrictedTitle": {
+    "message": "Contenido no disponible"
+  },
+  "statusRestrictedBody": {
+    "message": "Este feed puede requerir inicio de sesión, ser privado, estar en cuarentena o tener restricción de edad. Reddit no lo mostró."
+  },
+  "statusLoadFailedTitle": {
+    "message": "Reddit no cargó más publicaciones"
+  },
+  "statusLoadFailedBody": {
+    "message": "El feed nativo no devolvió publicaciones nuevas. Puedes reintentarlo."
+  },
+  "statusCapReachedTitle": {
+    "message": "Límite de sesión alcanzado"
+  },
+  "statusCapReachedBody": {
+    "message": "Se alcanzó el límite de seguridad de esta sesión para proteger la memoria."
+  },
+  "statusEndOfFeedTitle": {
+    "message": "Llegaste al final"
+  },
+  "statusEndOfFeedBody": {
+    "message": "No hay más publicaciones disponibles en este feed."
+  },
+  "aboutDialogAria": {
+    "message": "Acerca de Visor de galería multimedia (para Reddit)"
+  },
+  "aboutDescription": {
+    "message": "Una galería multimedia rápida y privada para Reddit. Funciona en subreddits y feeds de usuario. Local — sin API, inicio de sesión ni seguimiento."
+  },
+  "aboutOpenSource": {
+    "message": "Gratis y de código abierto. Explora el código, informa problemas o contribuye en GitHub."
+  },
+  "aboutBrandLinkText": {
+    "message": "Parte del proyecto OneMillionLines: prueba todas nuestras herramientas gratuitas y de código abierto."
+  },
+  "github": {
+    "message": "GitHub"
+  },
+  "visitSite": {
+    "message": "Visitar OneMillionLines.com"
+  },
+  "feedback": {
+    "message": "Comentarios"
+  },
+  "close": {
+    "message": "Cerrar"
+  },
+  "sendFeedbackTitle": {
+    "message": "Enviar comentarios"
+  },
+  "feedbackSuccess": {
+    "message": "Gracias: tus comentarios se enviaron."
+  },
+  "feedbackPrompt": {
+    "message": "Cuéntanos qué funciona, qué está roto o qué te gustaría ver después."
+  },
+  "feedbackTypeLabel": {
+    "message": "Tipo de comentario"
+  },
+  "feedbackTypeBug": {
+    "message": "Informe de error"
+  },
+  "feedbackTypeSuggestion": {
+    "message": "Sugerencia"
+  },
+  "feedbackTypePraise": {
+    "message": "Elogio"
+  },
+  "feedbackTypeOther": {
+    "message": "Otro"
+  },
+  "feedbackDescriptionLabel": {
+    "message": "Descripción"
+  },
+  "feedbackPlaceholder": {
+    "message": "Describe tus comentarios…"
+  },
+  "feedbackHoneypotLabel": {
+    "message": "Deja esto vacío"
+  },
+  "cancel": {
+    "message": "Cancelar"
+  },
+  "sending": {
+    "message": "Enviando…"
+  },
+  "sendFeedbackButton": {
+    "message": "Enviar comentarios"
+  },
+  "feedbackMissingDescription": {
+    "message": "Describe tus comentarios."
+  },
+  "feedbackSendError": {
+    "message": "No se pudieron enviar los comentarios. Inténtalo de nuevo."
+  },
+  "back": {
+    "message": "Atrás"
+  },
+  "mediaViewerAria": {
+    "message": "Visor multimedia"
+  },
+  "openRedditPostAria": {
+    "message": "Abrir publicación de Reddit"
+  },
+  "zoomIn": {
+    "message": "Acercar"
+  },
+  "zoomOut": {
+    "message": "Alejar"
+  },
+  "resetZoom": {
+    "message": "Restablecer zoom"
+  },
+  "closeViewer": {
+    "message": "Cerrar visor"
+  },
+  "previous": {
+    "message": "Anterior"
+  },
+  "next": {
+    "message": "Siguiente"
+  },
+  "playbackNotAvailable": {
+    "message": "La reproducción no está disponible aquí"
+  },
+  "externalMediaUnavailable": {
+    "message": "Este contenido está alojado fuera de Reddit. Abre la publicación para verlo."
+  },
+  "redditMediaUnavailable": {
+    "message": "Reddit no expuso una fuente reproducible directamente. Abre la publicación para verlo."
+  },
+  "openPost": {
+    "message": "Abrir publicación"
+  },
+  "openMediaAria": {
+    "message": "Abrir contenido multimedia: $1"
+  },
+  "galleryBadge": {
+    "message": "Galería"
+  },
+  "openRedditPostNewTabAria": {
+    "message": "Abrir publicación de Reddit en una nueva pestaña"
+  },
+  "openSourceInNewTab": {
+    "message": "Abrir $1 en una nueva pestaña"
+  },
+  "untitledPost": {
+    "message": "Publicación sin título"
+  }
+}

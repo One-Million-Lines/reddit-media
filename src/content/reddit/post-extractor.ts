@@ -14,6 +14,7 @@ import {
   PROMOTED_HINTS,
 } from "./selectors.js";
 import { hashString, normalizeWhitespace } from "../shared/hash.js";
+import { t } from "../shared/i18n.js";
 
 const REDDIT_ORIGIN = "https://www.reddit.com";
 
@@ -79,7 +80,7 @@ function readTitle(post: Element): string {
   if (heading?.textContent) return normalizeWhitespace(heading.textContent);
   const aria = post.getAttribute("aria-label");
   if (aria) return normalizeWhitespace(aria);
-  return "Untitled post";
+  return t("untitledPost");
 }
 
 function readBooleanAttr(post: Element, attr: string): boolean {

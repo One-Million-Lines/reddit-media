@@ -6,6 +6,7 @@
  */
 import type { MediaAsset, NormalizedPost } from "../feed/types.js";
 import { el, svgIcon, clear } from "../shared/dom.js";
+import { t } from "../shared/i18n.js";
 import { ICON } from "./icons.js";
 
 export type FeedKind = "subreddit" | "user" | "other";
@@ -54,7 +55,7 @@ function kindBadge(kind: MediaAsset["kind"], count?: number): HTMLElement | null
     case "gallery": {
       const b = el("span", { className: "rmg-badge" });
       b.appendChild(svgIcon(ICON.gallery, 14));
-      b.appendChild(document.createTextNode(count ? String(count) : "Gallery"));
+      b.appendChild(document.createTextNode(count ? String(count) : t("galleryBadge")));
       return b;
     }
     case "reddit-video":
@@ -93,7 +94,7 @@ export class MediaCard {
     this.element = el("button", {
       className: "rmg-card",
       type: "button",
-      ariaLabel: `Open media: ${post.title}`,
+      ariaLabel: t("openMediaAria", post.title),
     }) as HTMLButtonElement;
     this.element.dataset.key = post.key;
 
@@ -227,7 +228,7 @@ export class MediaCard {
     this.thumbBox.style.aspectRatio = "4 / 3";
     const box = el("div", { className: "rmg-playhint" });
     box.appendChild(svgIcon(ICON.external, 28));
-    box.appendChild(el("span", { text: "Open post" }));
+    box.appendChild(el("span", { text: t("openPost") }));
     this.thumbBox.appendChild(box);
   }
 
@@ -235,8 +236,8 @@ export class MediaCard {
     const btn = el("button", {
       className: "rmg-openpost",
       type: "button",
-      text: "Open post",
-      ariaLabel: "Open Reddit post in a new tab",
+      text: t("openPost"),
+      ariaLabel: t("openRedditPostNewTabAria"),
     });
     btn.addEventListener("click", (e) => {
       e.stopPropagation();
@@ -310,7 +311,7 @@ export class MediaCard {
     a.target = "_blank";
     a.rel = "noopener noreferrer";
     a.className = "rmg-source-link";
-    a.setAttribute("title", `Open ${label} in a new tab`);
+    a.setAttribute("title", t("openSourceInNewTab", label));
     a.addEventListener("click", (e) => {
       // Stop the button's click handler from also firing (would open lightbox).
       e.stopPropagation();
@@ -321,6 +322,7 @@ export class MediaCard {
   /** Re-render when merged data arrives (richer media / filled metadata). */
   update(post: NormalizedPost): void {
     this.post = post;
+    this.element.setAttribute("aria-label", t("openMediaAria", post.title));
     this.renderCaption();
   }
 
@@ -334,6 +336,8 @@ export class MediaCard {
 
 function formatCount(n: number): string {
   if (n < 1000) return String(n);
-  if (n < 1_000_000) return `${(n / 1000).toFixed(n < 10_000 ? 1 : 0)}k`;
-  return `${(n / 1_000_000).toFixed(1)}m`;
+  return new Intl.NumberFormat(undefined, {
+    notation: "compact",
+    maximumFractionDigits: n < 10_000 ? 1 : 0,
+  }).format(n);
 }

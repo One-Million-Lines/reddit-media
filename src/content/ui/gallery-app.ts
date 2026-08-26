@@ -11,6 +11,7 @@ import type { NormalizedPost } from "../feed/types.js";
 import { CleanupRegistry } from "../shared/cleanup.js";
 import { debounce } from "../shared/hash.js";
 import { el, clear } from "../shared/dom.js";
+import { t } from "../shared/i18n.js";
 import { GalleryToolbar } from "./gallery-toolbar.js";
 import { MediaGrid } from "./media-grid.js";
 import { Lightbox, buildViews } from "./lightbox.js";
@@ -56,7 +57,7 @@ export class GalleryApp {
     this.settings = deps.settings.get();
 
     this.root = el("div", { className: "rmg-root" });
-    this.root.setAttribute("aria-label", "Reddit media gallery");
+    this.root.setAttribute("aria-label", t("rootAriaLabel"));
 
     this.toolbar = new GalleryToolbar(this.settings, {
       onFilter: (filter) => this.applyAndRender({ mediaFilter: filter }),
@@ -155,7 +156,7 @@ export class GalleryApp {
     const next = order[(idx + 1) % order.length]!;
     this.settings = this.deps.settings.update({ theme: next });
     this.applyVisualSettings();
-    this.announce(`Theme: ${next}`);
+    this.announce(t("themeAnnouncement", themeLabel(next)));
   }
 
   private applyVisualSettings(): void {
@@ -230,7 +231,7 @@ export class GalleryApp {
     clear(this.footer);
     const action =
       kind === "no-media" || kind === "load-failed"
-        ? { label: "Load more", onClick: () => this.deps.onRequestLoad() }
+        ? { label: t("loadMore"), onClick: () => this.deps.onRequestLoad() }
         : undefined;
     renderStatus(this.footer, kind, action);
   }
@@ -248,7 +249,7 @@ export class GalleryApp {
     }
     if (state === "recoverable-error") {
       renderStatus(this.footer, "load-failed", {
-        label: "Retry",
+        label: t("retry"),
         onClick: () => this.deps.onRequestLoad(),
       });
       return;
@@ -258,9 +259,9 @@ export class GalleryApp {
     const foot = el("div", { className: "rmg-footer", role: "status" });
     if (loading) {
       foot.appendChild(el("span", { className: "rmg-spinner" }));
-      foot.appendChild(document.createTextNode(" Loading more from Reddit…"));
+      foot.appendChild(document.createTextNode(` ${t("footerLoadingMoreReddit")}`));
     } else {
-      foot.appendChild(document.createTextNode("Scroll for more"));
+      foot.appendChild(document.createTextNode(t("footerScrollForMore")));
     }
     clear(this.footer);
     this.footer.replaceWith(foot);
@@ -268,8 +269,8 @@ export class GalleryApp {
   }
 
   onLoadStateChange(state: LoadState): void {
-    if (state === "waiting-for-reddit") this.announce("Loading more posts…");
-    if (state === "exhausted") this.announce("End of feed.");
+    if (state === "waiting-for-reddit") this.announce(t("liveLoadingMorePosts"));
+    if (state === "exhausted") this.announce(t("liveEndOfFeed"));
     this.scheduleRender();
   }
 
@@ -370,4 +371,10 @@ function cssEscape(value: string): string {
     return CSS.escape(value);
   }
   return value.replace(/["\\]/g, "\\$&");
+}
+
+function themeLabel(theme: GallerySettings["theme"]): string {
+  if (theme === "light") return t("themeLight");
+  if (theme === "dark") return t("themeDark");
+  return t("themeSystem");
 }

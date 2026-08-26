@@ -6,6 +6,7 @@
  */
 import type { MediaAsset, NormalizedPost } from "../feed/types.js";
 import { el, svgIcon, clear } from "../shared/dom.js";
+import { t } from "../shared/i18n.js";
 import { ICON } from "./icons.js";
 import { CleanupRegistry } from "../shared/cleanup.js";
 import { clamp } from "../shared/hash.js";
@@ -83,7 +84,7 @@ export class Lightbox {
   ) {
     this.root = el("div", { className: "rmg-lightbox", role: "dialog" });
     this.root.setAttribute("aria-modal", "true");
-    this.root.setAttribute("aria-label", "Media viewer");
+    this.root.setAttribute("aria-label", t("mediaViewerAria"));
 
     const top = el("div", { className: "rmg-lb-top" });
     this.sourceLinkEl = el("div", { className: "rmg-lb-source" });
@@ -93,7 +94,7 @@ export class Lightbox {
     top.appendChild(this.titleEl);
     top.appendChild(tools);
 
-    const openPost = el("a", { className: "rmg-lb-openpost", ariaLabel: "Open Reddit post" });
+    const openPost = el("a", { className: "rmg-lb-openpost", ariaLabel: t("openRedditPostAria") });
     openPost.appendChild(svgIcon(ICON.external, 18));
     openPost.setAttribute("role", "button");
     openPost.tabIndex = 0;
@@ -101,18 +102,18 @@ export class Lightbox {
       e.preventDefault();
       this.opts.onOpenPost(this.current()?.permalink ?? "");
     });
-    tools.appendChild(this.makeToolButton(ICON.zoomIn, "Zoom in", () => this.zoomBy(ZOOM_STEP)));
-    tools.appendChild(this.makeToolButton(ICON.zoomOut, "Zoom out", () => this.zoomBy(-ZOOM_STEP)));
-    tools.appendChild(this.makeToolButton(ICON.reset, "Reset zoom", () => this.resetZoom()));
+    tools.appendChild(this.makeToolButton(ICON.zoomIn, t("zoomIn"), () => this.zoomBy(ZOOM_STEP)));
+    tools.appendChild(this.makeToolButton(ICON.zoomOut, t("zoomOut"), () => this.zoomBy(-ZOOM_STEP)));
+    tools.appendChild(this.makeToolButton(ICON.reset, t("resetZoom"), () => this.resetZoom()));
     tools.appendChild(openPost);
-    tools.appendChild(this.makeToolButton(ICON.close, "Close viewer", () => this.close()));
+    tools.appendChild(this.makeToolButton(ICON.close, t("closeViewer"), () => this.close()));
 
     this.stage = el("div", { className: "rmg-lb-stage" });
 
-    const prev = el("button", { className: "rmg-lb-nav rmg-lb-prev", type: "button", ariaLabel: "Previous" });
+    const prev = el("button", { className: "rmg-lb-nav rmg-lb-prev", type: "button", ariaLabel: t("previous") });
     prev.appendChild(svgIcon(ICON.prev, 24));
     prev.addEventListener("click", () => this.go(-1));
-    const next = el("button", { className: "rmg-lb-nav rmg-lb-next", type: "button", ariaLabel: "Next" });
+    const next = el("button", { className: "rmg-lb-nav rmg-lb-next", type: "button", ariaLabel: t("next") });
     next.appendChild(svgIcon(ICON.next, 24));
     next.addEventListener("click", () => this.go(1));
 
@@ -348,16 +349,16 @@ export class Lightbox {
       img.style.borderRadius = "10px";
       box.appendChild(img);
     }
-    box.appendChild(el("h2", { text: "Playback not available here" }));
+    box.appendChild(el("h2", { text: t("playbackNotAvailable") }));
     box.appendChild(
       el("p", {
         text:
           asset.kind === "external-video" || asset.kind === "external-link"
-            ? "This media is hosted off Reddit. Open the post to view it."
-            : "Reddit did not expose a directly playable source. Open the post to watch.",
+            ? t("externalMediaUnavailable")
+            : t("redditMediaUnavailable"),
       }),
     );
-    const btn = el("button", { className: "rmg-btn", type: "button", text: "Open post" });
+    const btn = el("button", { className: "rmg-btn", type: "button", text: t("openPost") });
     btn.appendChild(svgIcon(ICON.external, 16));
     btn.addEventListener("click", () => this.opts.onOpenPost(permalink));
     box.appendChild(btn);

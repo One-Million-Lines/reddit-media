@@ -1,0 +1,275 @@
+{
+  "extName": {
+    "message": "媒体图库查看器（适用于 Reddit）"
+  },
+  "extShortName": {
+    "message": "RMG 查看器"
+  },
+  "extDesc": {
+    "message": "在当前 Reddit 社区或用户信息流上叠加快速、响应式媒体图库。本地运行，无需登录，不跟踪。"
+  },
+  "actionTitle": {
+    "message": "打开媒体图库查看器（适用于 Reddit）"
+  },
+  "rootAriaLabel": {
+    "message": "Reddit 媒体图库"
+  },
+  "toolbarBrand": {
+    "message": "媒体图库"
+  },
+  "mediaFilterAria": {
+    "message": "媒体筛选"
+  },
+  "filterAll": {
+    "message": "全部"
+  },
+  "filterImages": {
+    "message": "图片"
+  },
+  "filterVideos": {
+    "message": "视频"
+  },
+  "sortOrderAria": {
+    "message": "排序方式"
+  },
+  "sortSource": {
+    "message": "最新优先（信息流顺序）"
+  },
+  "sortScore": {
+    "message": "最高分"
+  },
+  "sortComments": {
+    "message": "评论最多"
+  },
+  "densityAria": {
+    "message": "密度"
+  },
+  "densityComfort": {
+    "message": "舒适"
+  },
+  "densityCompact": {
+    "message": "紧凑"
+  },
+  "columnWidthAria": {
+    "message": "列宽"
+  },
+  "aboutButtonAria": {
+    "message": "关于"
+  },
+  "toggleThemeAria": {
+    "message": "切换主题"
+  },
+  "closeGalleryAria": {
+    "message": "关闭图库"
+  },
+  "countMedia": {
+    "message": "$1 个媒体"
+  },
+  "countShownCollected": {
+    "message": "显示 $1 个 · 已收集 $2 个"
+  },
+  "themeSystem": {
+    "message": "系统"
+  },
+  "themeLight": {
+    "message": "浅色"
+  },
+  "themeDark": {
+    "message": "深色"
+  },
+  "themeAnnouncement": {
+    "message": "主题：$1"
+  },
+  "loadMore": {
+    "message": "加载更多"
+  },
+  "retry": {
+    "message": "重试"
+  },
+  "footerLoadingMoreReddit": {
+    "message": "正在从 Reddit 加载更多…"
+  },
+  "footerScrollForMore": {
+    "message": "继续滚动查看更多"
+  },
+  "liveLoadingMorePosts": {
+    "message": "正在加载更多帖子…"
+  },
+  "liveEndOfFeed": {
+    "message": "已到达信息流末尾。"
+  },
+  "statusLoadingTitle": {
+    "message": "正在加载 Reddit 信息流…"
+  },
+  "statusLoadingBody": {
+    "message": "等待帖子渲染。"
+  },
+  "statusScanningTitle": {
+    "message": "正在收集媒体…"
+  },
+  "statusScanningBody": {
+    "message": "正在扫描当前信息流。"
+  },
+  "statusNoMediaTitle": {
+    "message": "这里暂时没有媒体"
+  },
+  "statusNoMediaBody": {
+    "message": "已加载的帖子不包含图片或视频。请滚动或加载更多。"
+  },
+  "statusUnsupportedTitle": {
+    "message": "不支持的页面"
+  },
+  "statusUnsupportedBody": {
+    "message": "请在 www.reddit.com 打开社区或用户主页信息流，然后重试。"
+  },
+  "statusRestrictedTitle": {
+    "message": "内容不可用"
+  },
+  "statusRestrictedBody": {
+    "message": "此信息流可能需要登录、为私有、隔离或年龄限制。Reddit 未渲染它。"
+  },
+  "statusLoadFailedTitle": {
+    "message": "Reddit 未加载更多帖子"
+  },
+  "statusLoadFailedBody": {
+    "message": "原生信息流没有返回新帖子。你可以重试。"
+  },
+  "statusCapReachedTitle": {
+    "message": "已达到会话限制"
+  },
+  "statusCapReachedBody": {
+    "message": "为保护内存，本会话已达到安全上限。"
+  },
+  "statusEndOfFeedTitle": {
+    "message": "你已到达末尾"
+  },
+  "statusEndOfFeedBody": {
+    "message": "此信息流中没有更多帖子。"
+  },
+  "aboutDialogAria": {
+    "message": "关于媒体图库查看器（适用于 Reddit）"
+  },
+  "aboutDescription": {
+    "message": "一个快速、私密的 Reddit 媒体图库叠加层。适用于社区和用户信息流。本地运行 — 无 API、无需登录、不跟踪。"
+  },
+  "aboutOpenSource": {
+    "message": "免费且开源。可在 GitHub 浏览代码、报告问题或参与贡献。"
+  },
+  "aboutBrandLinkText": {
+    "message": "OneMillionLines 项目的一部分 — 试用我们所有免费的开源工具。"
+  },
+  "github": {
+    "message": "GitHub"
+  },
+  "visitSite": {
+    "message": "访问 OneMillionLines.com"
+  },
+  "feedback": {
+    "message": "反馈"
+  },
+  "close": {
+    "message": "关闭"
+  },
+  "sendFeedbackTitle": {
+    "message": "发送反馈"
+  },
+  "feedbackSuccess": {
+    "message": "谢谢 — 你的反馈已发送。"
+  },
+  "feedbackPrompt": {
+    "message": "告诉我们哪些功能正常、哪些出错，或你接下来希望看到什么。"
+  },
+  "feedbackTypeLabel": {
+    "message": "反馈类型"
+  },
+  "feedbackTypeBug": {
+    "message": "错误报告"
+  },
+  "feedbackTypeSuggestion": {
+    "message": "建议"
+  },
+  "feedbackTypePraise": {
+    "message": "表扬"
+  },
+  "feedbackTypeOther": {
+    "message": "其他"
+  },
+  "feedbackDescriptionLabel": {
+    "message": "描述"
+  },
+  "feedbackPlaceholder": {
+    "message": "描述你的反馈…"
+  },
+  "feedbackHoneypotLabel": {
+    "message": "请留空"
+  },
+  "cancel": {
+    "message": "取消"
+  },
+  "sending": {
+    "message": "正在发送…"
+  },
+  "sendFeedbackButton": {
+    "message": "发送反馈"
+  },
+  "feedbackMissingDescription": {
+    "message": "请描述你的反馈。"
+  },
+  "feedbackSendError": {
+    "message": "无法发送反馈。请重试。"
+  },
+  "back": {
+    "message": "返回"
+  },
+  "mediaViewerAria": {
+    "message": "媒体查看器"
+  },
+  "openRedditPostAria": {
+    "message": "打开 Reddit 帖子"
+  },
+  "zoomIn": {
+    "message": "放大"
+  },
+  "zoomOut": {
+    "message": "缩小"
+  },
+  "resetZoom": {
+    "message": "重置缩放"
+  },
+  "closeViewer": {
+    "message": "关闭查看器"
+  },
+  "previous": {
+    "message": "上一个"
+  },
+  "next": {
+    "message": "下一个"
+  },
+  "playbackNotAvailable": {
+    "message": "此处无法播放"
+  },
+  "externalMediaUnavailable": {
+    "message": "此媒体托管在 Reddit 之外。请打开帖子查看。"
+  },
+  "redditMediaUnavailable": {
+    "message": "Reddit 未提供可直接播放的来源。请打开帖子观看。"
+  },
+  "openPost": {
+    "message": "打开帖子"
+  },
+  "openMediaAria": {
+    "message": "打开媒体：$1"
+  },
+  "galleryBadge": {
+    "message": "图库"
+  },
+  "openRedditPostNewTabAria": {
+    "message": "在新标签页打开 Reddit 帖子"
+  },
+  "openSourceInNewTab": {
+    "message": "在新标签页打开 $1"
+  },
+  "untitledPost": {
+    "message": "无标题帖子"
+  }
+}
