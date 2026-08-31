@@ -148,6 +148,13 @@ export class AboutPanel {
     const title = el("div", { className: "rmg-about-logo-row" });
     title.appendChild(el("span", { className: "rmg-about-dot" }));
     title.appendChild(el("span", { className: "rmg-about-name", text: t("sendFeedbackTitle") }));
+    const feedbackCloseBtn = el("button", {
+      className: "rmg-btn rmg-btn-ghost rmg-about-close-btn",
+      type: "button",
+      text: t("close"),
+    });
+    feedbackCloseBtn.addEventListener("click", () => this.close());
+    title.appendChild(feedbackCloseBtn);
     this.panel.appendChild(title);
     this.panel.appendChild(
       el("p", {
@@ -211,7 +218,7 @@ export class AboutPanel {
         text: t("cancel"),
       });
       cancelBtn.disabled = next.submitting;
-      cancelBtn.addEventListener("click", () => this.renderAbout());
+      cancelBtn.addEventListener("click", () => this.close());
 
       const submitBtn = el("button", {
         className: "rmg-btn",
