@@ -1,47 +1,80 @@
 /**
- * Manifest V3 definition. Consumed by scripts/build.mjs which serializes it to
- * dist/manifest.json. Kept as typed source so permission changes are reviewable.
+ * Per-browser Manifest V3 generator.
  *
- * Non-negotiable: permissions are exactly activeTab, scripting, storage.
- * There are NO host_permissions and NO declarative content_scripts — the content
- * script is injected on demand via chrome.scripting after a user gesture.
+ * The same JS build output works for every browser; only the manifest differs:
+ *   - Chrome / Edge: service_worker (module), minimum_chrome_version.
+ *   - Firefox:       background.scripts array, browser_specific_settings.gecko,
+ *                    no minimum_chrome_version (not understood by Firefox).
+ *
+ * Erasable-only syntax so Node build scripts can import it directly.
  */
 import { APP_VERSION } from "./version.js";
 
-export const manifest: chrome.runtime.ManifestV3 = {
-  manifest_version: 3,
-  name: "__MSG_extName__",
-  short_name: "__MSG_extShortName__",
-  version: APP_VERSION,
-  description: "__MSG_extDesc__",
-  default_locale: "en",
-  // Justified by: chrome.scripting.executeScript with `files`, chrome.action.onClicked,
-  // and chrome.storage.local — all stable since Chrome 102+. Shadow DOM + modern CSS
-  // used by the overlay are well supported from Chrome 109.
-  minimum_chrome_version: "109",
-  permissions: ["activeTab", "scripting", "storage"],
-  action: {
-    default_title: "__MSG_actionTitle__",
-    default_icon: {
-      "16": "icons/icon-16.png",
-      "32": "icons/icon-32.png",
-      "48": "icons/icon-48.png",
-      "128": "icons/icon-128.png",
-    },
-  },
-  background: {
-    service_worker: "service-worker.js",
-    type: "module",
-  },
-  icons: {
-    "16": "icons/icon-16.png",
-    "32": "icons/icon-32.png",
-    "48": "icons/icon-48.png",
-    "128": "icons/icon-128.png",
-  },
-  // The injected content bundle must be reachable by the injection call; it is an
-  // extension resource but never fetched by web pages. No web_accessible_resources
-  // are needed because the UI renders inline via injected code, not via page fetch.
+export type BuildTarget = "chrome" | "edge" | "firefox";
+
+export const MIN_CHROME_VERSION = "109";
+export const MIN_FIREFOX_VERSION = "121.0";
+export const GECKO_ID = "reddit-media@onemillionlines.com";
+
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+export type Manifest = Record<string, any>;
+
+const ICONS: Manifest = {
+  "16": "icons/icon-16.png",
+  "32": "icons/icon-32.png",
+  "48": "icons/icon-48.png",
+  "128": "icons/icon-128.png",
 };
 
+// Non-negotiable: no host_permissions, no declarative content_scripts.
+// The content script is injected on demand via chrome.scripting after a user gesture.
+const BASE_PERMISSIONS = ["activeTab", "scripting", "storage"];
+
+export function buildManifest(target: BuildTarget): Manifest {
+  const base: Manifest = {
+    manifest_version: 3,
+    name: "__MSG_extName__",
+    short_name: "__MSG_extShortName__",
+    version: APP_VERSION,
+    description: "__MSG_extDesc__",
+    default_locale: "en",
+    action: {
+      default_title: "__MSG_actionTitle__",
+      default_icon: ICONS,
+    },
+    icons: ICONS,
+    permissions: BASE_PERMISSIONS,
+  };
+
+  if (target === "firefox") {
+    return {
+      ...base,
+      background: {
+        scripts: ["service-worker.js"],
+        type: "module",
+      },
+      browser_specific_settings: {
+        gecko: {
+          id: GECKO_ID,
+          strict_min_version: MIN_FIREFOX_VERSION,
+        },
+      },
+    };
+  }
+
+  // Chrome and Edge — identical Chromium-based manifest.
+  return {
+    ...base,
+    // Justified by: chrome.scripting.executeScript, chrome.action.onClicked,
+    // chrome.storage.local — all stable since Chrome 102+.
+    minimum_chrome_version: MIN_CHROME_VERSION,
+    background: {
+      service_worker: "service-worker.js",
+      type: "module",
+    },
+  };
+}
+
+// Default export kept for backwards-compat with any script importing mod.default.
+export const manifest: Manifest = buildManifest("chrome");
 export default manifest;

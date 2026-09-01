@@ -1,39 +1,54 @@
 /**
- * Creates a release zip from dist/ suitable for "Load unpacked" or Web Store upload.
- * Uses the system `zip` binary to avoid an archiver dependency.
+ * Packages each built target directory into a store-ready ZIP.
+ * Creates dist-zip/{name}-{browser}-{version}.zip with a SHA-256 sidecar.
+ *
+ * Run after `npm run build`:
+ *   node scripts/zip.mjs
  */
 import { execFile } from "node:child_process";
-import { mkdir, rm } from "node:fs/promises";
+import { createHash } from "node:crypto";
 import { existsSync } from "node:fs";
+import { mkdir, readFile, rm, writeFile } from "node:fs/promises";
+import { dirname, resolve } from "node:path";
 import { promisify } from "node:util";
 import { fileURLToPath } from "node:url";
-import { dirname, resolve } from "node:path";
 
 const run = promisify(execFile);
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const dist = resolve(root, "dist");
-const releaseDir = resolve(root, "release");
-const args = process.argv.slice(2);
+const distZip = resolve(root, "dist-zip");
+const ALL_TARGETS = ["chrome", "edge", "firefox"];
 
-function readOutName(argv) {
-  const idx = argv.indexOf("--out");
-  if (idx >= 0) return argv[idx + 1];
-  return undefined;
+async function main() {
+  const pkg = JSON.parse(await readFile(resolve(root, "package.json"), "utf8"));
+  const version = pkg.version;
+
+  await mkdir(distZip, { recursive: true });
+  console.log(`\n▶ Packaging reddit-media v${version}`);
+
+  for (const target of ALL_TARGETS) {
+    const srcDir = resolve(dist, target);
+    if (!existsSync(srcDir)) {
+      console.warn(`  ⚠ dist/${target}/ not found — skipping (run build first)`);
+      continue;
+    }
+
+    const zipName = `reddit-media-${target}-${version}.zip`;
+    const zipPath = resolve(distZip, zipName);
+
+    await rm(zipPath, { force: true });
+    await run("zip", ["-r", "-9", zipPath, "."], { cwd: srcDir });
+
+    const hash = createHash("sha256").update(await readFile(zipPath)).digest("hex");
+    await writeFile(resolve(distZip, `${zipName}.sha256.txt`), `${hash}  ${zipName}\n`);
+
+    console.log(`  ✓ dist-zip/${zipName}`);
+  }
+
+  console.log("\n✅ Packaging complete.\n");
 }
 
-if (!existsSync(dist)) {
-  console.error("dist/ not found — run `npm run build` first.");
+main().catch((err) => {
+  console.error(err);
   process.exit(1);
-}
-
-await mkdir(releaseDir, { recursive: true });
-const outName = readOutName(args) ?? "reddit-media-gallery.zip";
-if (!/^[A-Za-z0-9._-]+\.zip$/.test(outName)) {
-  console.error("Invalid zip file name. Use a simple *.zip file name with no path separators.");
-  process.exit(1);
-}
-const zipPath = resolve(releaseDir, outName);
-await rm(zipPath, { force: true });
-
-await run("zip", ["-r", "-9", zipPath, "."], { cwd: dist });
-console.log(`release archive → ${zipPath}`);
+});

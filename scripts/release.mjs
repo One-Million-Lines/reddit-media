@@ -100,7 +100,7 @@ async function main() {
     console.log(`Bumped version: ${current} -> ${target}`);
   }
 
-  await run("npm", ["run", "package"], { cwd: root });
+  await run("npm", ["run", "build:all"], { cwd: root });
   console.log(`Release ready: v${target}`);
 }
 
