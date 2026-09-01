@@ -17,6 +17,7 @@ import {
 import { RedditAdapter } from "./reddit/reddit-adapter.js";
 import { GalleryApp } from "./ui/gallery-app.js";
 import { RouteMonitor } from "./route-monitor.js";
+import { recordUsage, maybeMountReviewWidget } from "./review/review.js";
 
 const FEED_RETRY_DELAYS_MS = [250, 500, 1000, 2000, 3000];
 const CONTINUATION_TEXT_RE =
@@ -110,6 +111,8 @@ export class AppController {
     this.startObserver(feedLocation.root);
     this.app.markFeedReady();
     log.debug("feed ready via", feedLocation.strategy);
+    // Count a successful gallery open toward the local review prompt.
+    void recordUsage().then(() => maybeMountReviewWidget()).catch(() => undefined);
   }
 
   private async locateWithRetries() {
