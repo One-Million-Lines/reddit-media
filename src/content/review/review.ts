@@ -13,7 +13,7 @@ const FEEDBACK_API_URL = "https://api.onemillionlines.com/api/extension-feedback
 const EXTENSION_ID = "reddit-media-gallery";
 /** Replace REPLACE_WITH_EXTENSION_ID with the published Chrome Web Store id. */
 const CHROME_STORE_REVIEW_URL =
-  "https://chromewebstore.google.com/detail/REPLACE_WITH_EXTENSION_ID/reviews";
+  "https://chromewebstore.google.com/detail/jbilmgcmmogcafmcfcbdgkoaahkocaie/reviews";
 const PROMPT_AFTER_USES = 3;
 
 const USAGE_KEY = "rmg.review.usageCount";
