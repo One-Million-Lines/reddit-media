@@ -1,6 +1,6 @@
 {
   "extName": {
-    "message": "Media Gallery Viewer (for Reddit)",
+    "message": "Reddit Media Viewer - Gallery Rexplorer",
     "description": "Extension name (manifest)."
   },
   "extShortName": {
@@ -12,7 +12,7 @@
     "description": "Store/manifest description under 132 characters."
   },
   "actionTitle": {
-    "message": "Open Media Gallery Viewer (for Reddit)",
+    "message": "Open Reddit Media Viewer - Gallery Rexplorer",
     "description": "Browser action tooltip."
   },
   "rootAriaLabel": {
@@ -196,7 +196,7 @@
     "description": "Status body: end of feed."
   },
   "aboutDialogAria": {
-    "message": "About Media Gallery Viewer (for Reddit)",
+    "message": "About Reddit Media Viewer - Gallery Rexplorer",
     "description": "About dialog aria-label."
   },
   "aboutDescription": {
