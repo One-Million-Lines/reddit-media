@@ -10,6 +10,7 @@
 import { isAllowedRedditUrl } from "../content/shared/url-policy.js";
 
 const CONTENT_SCRIPT = "content.js";
+const LOG = '[RMG]';
 
 async function flashError(tabId: number): Promise<void> {
   try {
@@ -24,22 +25,27 @@ async function flashError(tabId: number): Promise<void> {
 }
 
 async function handleActionClick(tab: chrome.tabs.Tab): Promise<void> {
-  if (tab.id == null) return;
+  if (tab.id == null) {
+    console.error(LOG, 'handleActionClick: tab has no id — cannot inject');
+    return;
+  }
 
   if (!isAllowedRedditUrl(tab.url)) {
-    // Not a supported Reddit page (or a lookalike domain): do not inject.
+    console.warn(LOG, 'handleActionClick: URL not allowed (not a supported Reddit page) — tab:', tab.id);
     await flashError(tab.id);
     return;
   }
 
+  console.log(LOG, 'injecting content script into tab:', tab.id);
   try {
     await chrome.scripting.executeScript({
       target: { tabId: tab.id },
       files: [CONTENT_SCRIPT],
     });
+    console.log(LOG, 'content script injected successfully — tab:', tab.id);
   } catch (err) {
     // activeTab may be unavailable (e.g., restricted page) — surface an error.
-    console.error("[RMG] injection failed:", (err as Error)?.message ?? err);
+    console.error(LOG, 'injection failed — tab:', tab.id, '—', (err as Error)?.message ?? err);
     await flashError(tab.id);
   }
 }

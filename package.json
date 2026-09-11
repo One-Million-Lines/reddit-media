@@ -1,6 +1,6 @@
 {
   "name": "reddit-media-gallery",
-  "version": "1.5.2",
+  "version": "1.5.3",
   "private": true,
   "description": "Chrome MV3 extension that overlays a fast media gallery on Reddit subreddit and user feeds, using only rendered DOM content.",
   "type": "module",
