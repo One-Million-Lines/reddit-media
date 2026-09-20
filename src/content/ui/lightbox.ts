@@ -275,7 +275,9 @@ export class Lightbox {
     for (const { text, href } of links) {
       const a = document.createElement("a");
       a.textContent = text;
-      a.href = href;
+      // Include the auto-open parameter so following this link in a new tab
+      // immediately activates the gallery on the target subreddit/profile.
+      a.href = `${href}?view=redditgallery`;
       a.target = "_blank";
       a.rel = "noopener noreferrer";
       a.className = "rmg-lb-source-link";

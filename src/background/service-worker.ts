@@ -54,3 +54,12 @@ async function handleActionClick(tab: chrome.tabs.Tab): Promise<void> {
 chrome.action.onClicked.addListener((tab) => {
   void handleActionClick(tab);
 });
+
+// Handle the auto-trigger message sent by the auto-trigger content script when
+// the page URL contains ?view=redditgallery. The sender.tab is the originating
+// Reddit tab, so we reuse the same injection logic as a toolbar-button click.
+chrome.runtime.onMessage.addListener((message, sender) => {
+  if (message?.type === "auto-trigger" && sender.tab != null) {
+    void handleActionClick(sender.tab);
+  }
+});

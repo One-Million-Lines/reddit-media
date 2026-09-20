@@ -26,9 +26,18 @@ const ICONS: Manifest = {
   "128": "icons/icon-128.png",
 };
 
-// Non-negotiable: no host_permissions, no declarative content_scripts.
-// The content script is injected on demand via chrome.scripting after a user gesture.
+// Non-negotiable: no host_permissions.
+// The main content script is injected on demand via chrome.scripting after a user gesture.
+// A separate lightweight auto-trigger content script is declared statically so it can
+// detect the ?view=redditgallery URL parameter and request gallery activation on load.
 const BASE_PERMISSIONS = ["activeTab", "scripting", "storage"];
+
+/** Declarative content script that activates via URL parameter. */
+const AUTO_TRIGGER_CONTENT_SCRIPT = {
+  matches: ["*://www.reddit.com/*"],
+  js: ["auto-trigger.js"],
+  run_at: "document_idle",
+};
 
 export function buildManifest(target: BuildTarget): Manifest {
   const base: Manifest = {
@@ -44,6 +53,7 @@ export function buildManifest(target: BuildTarget): Manifest {
     },
     icons: ICONS,
     permissions: BASE_PERMISSIONS,
+    content_scripts: [AUTO_TRIGGER_CONTENT_SCRIPT],
   };
 
   if (target === "firefox") {

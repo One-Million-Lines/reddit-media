@@ -307,7 +307,9 @@ export class MediaCard {
   private makeSourceLink(label: string, href: string): HTMLAnchorElement {
     const a = document.createElement("a");
     a.textContent = label;
-    a.href = href;
+    // Append the auto-open parameter so the gallery activates when this link
+    // is followed in a new tab.
+    a.href = `${href}?view=redditgallery`;
     a.target = "_blank";
     a.rel = "noopener noreferrer";
     a.className = "rmg-source-link";

@@ -79,6 +79,13 @@ function makeConfigs(outdir) {
       format: "iife",
       platform: "browser",
     },
+    autoTriggerConfig: {
+      ...shared,
+      entryPoints: [resolve(root, "src/content/auto-trigger.ts")],
+      outfile: resolve(outdir, "auto-trigger.js"),
+      format: "iife",
+      platform: "browser",
+    },
     workerConfig: {
       ...shared,
       entryPoints: [resolve(root, "src/background/service-worker.ts")],
@@ -103,8 +110,8 @@ async function build() {
   const stageDir = resolve(root, "dist", ".stage");
   await rm(stageDir, { recursive: true, force: true });
   await mkdir(stageDir, { recursive: true });
-  const { contentConfig, workerConfig } = makeConfigs(stageDir);
-  await Promise.all([esbuild(contentConfig), esbuild(workerConfig)]);
+  const { contentConfig, autoTriggerConfig, workerConfig } = makeConfigs(stageDir);
+  await Promise.all([esbuild(contentConfig), esbuild(autoTriggerConfig), esbuild(workerConfig)]);
 
   // 2. Assemble each target: copy compiled JS + public assets + browser manifest.
   for (const target of targets) {
@@ -112,6 +119,7 @@ async function build() {
     await rm(targetDir, { recursive: true, force: true });
     await mkdir(targetDir, { recursive: true });
     await cp(resolve(stageDir, "content.js"), resolve(targetDir, "content.js"));
+    await cp(resolve(stageDir, "auto-trigger.js"), resolve(targetDir, "auto-trigger.js"));
     await cp(
       resolve(stageDir, "service-worker.js"),
       resolve(targetDir, "service-worker.js"),
@@ -145,10 +153,11 @@ async function watchBuild() {
     JSON.stringify(manifest, null, 2) + "\n",
   );
 
-  const { contentConfig, workerConfig } = makeConfigs(targetDir);
+  const { contentConfig, autoTriggerConfig, workerConfig } = makeConfigs(targetDir);
   const c1 = await esbuildContext(contentConfig);
-  const c2 = await esbuildContext(workerConfig);
-  await Promise.all([c1.watch(), c2.watch()]);
+  const c2 = await esbuildContext(autoTriggerConfig);
+  const c3 = await esbuildContext(workerConfig);
+  await Promise.all([c1.watch(), c2.watch(), c3.watch()]);
   await new Promise(() => {});
 }
 

@@ -1,2 +1,2 @@
 /** Single source of truth for the extension/app version inside source code. */
-export const APP_VERSION = "1.5.3";
+export const APP_VERSION = "1.5.6";
