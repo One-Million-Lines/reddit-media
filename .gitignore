@@ -5,3 +5,6 @@ public/icons/
 *.log
 .DS_Store
 coverage/
+
+# TypeScript build cache
+*.tsbuildinfo

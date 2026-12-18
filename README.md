@@ -54,7 +54,7 @@ tests/                        # unit, DOM fixture, and integration tests (vitest
 ## Setup & build
 
 ```bash
-npm install        # install dev dependencies (esbuild, typescript, vitest, jsdom)
+npm ci --include=dev        # install dev dependencies (esbuild, typescript, vitest, jsdom)
 npm run build      # generate icons + bundle → dist/ (loadable unpacked extension)
 ```
 
